@@ -70,6 +70,31 @@ git branch -D my-new-branch
 ```
 Use this with caution! It deletes the branch even if it has unmerged changes.
 
+---
+
+## Verifying Branch Isolation (Executable Integration Test)
+
+Branching ensures that experimental code does not contaminate the production or `main` codebase. To prove and assert this behavior, an automated integration test executes the guide's commands in an isolated temporary Git repository.
+
+### What the Test Verifies
+
+1. **Reference Isolation:** When switching to a branch with `git checkout -b feature-isolated` and committing changes, `refs/heads/feature-isolated` advances while `refs/heads/main` remains at its original commit.
+2. **Working Tree Isolation:** Files committed on `feature-isolated` disappear from the working directory upon checking out `main` (`git checkout main`).
+3. **Decisive Command Enforcement:** If the decisive command (`git checkout -b <branch>`) is omitted, commits inadvertently pollute `main`, which the test framework catches and asserts.
+
+### Running the Integration Test
+
+Run the automated verification script:
+
+```bash
+python3 work/R03-T028/check.py
+```
+
+The script verifies at least four state facts against dynamically captured commit hashes, cleans up its temporary directories upon completion, and outputs detailed results to `work/R03-T028/results.txt`.
+
+---
+
 ## Additional Resources
 - [Git Branching Guide (Atlassian)](https://www.atlassian.com/git/tutorials/using-branches)
 - [Removing a Branch from Your Repository](removing-branch-from-your-repository.md)
+

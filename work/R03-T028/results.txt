@@ -1,0 +1,19 @@
+=== Task R03-T028 Verification Results ===
+Status: PASSED
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]
+
+Assertions Verified:
+[PASS] Fact 1: Main branch remained unchanged at Commit C during feature development
+  Details: Main ref: 2880a0f991ec6d35b1d2ca114f8f420bcef8cba1, Commit C: 2880a0f991ec6d35b1d2ca114f8f420bcef8cba1
+[PASS] Fact 2: Feature files are absent from working tree upon checking out main
+  Details: Main branch files: ['todo.txt', 'notes.txt']
+[PASS] Fact 3: Feature commit created on dedicated branch pointer without polluting main
+  Details: Feature commit SHA: 08a4244a439279a7c716b6781824384e1d655d02
+[PASS] Fact 4: Test fails as expected when decisive branching command is omitted
+  Details: Omitted run main ref polluted: True
+
+Isolation & Decisive Command Verification:
+- Main Tip (Isolated): 2880a0f9
+- Feature Tip: 08a4244a
+- Omission Sensitivity Confirmed: True

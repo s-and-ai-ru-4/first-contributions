@@ -1,0 +1,63 @@
+{
+  "task_id": "R03-T028",
+  "student": {
+    "name": "Krrish Raj",
+    "enrollment": "2601010426",
+    "section": "C",
+    "lab": "Lab 2"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "normal_run": {
+    "commit_a": "9dff45a1a5bbd86c64f7c963d91f60deb5dc3d80",
+    "commit_b": "944fc2f7f41ae63f2b056272de027198f6e04809",
+    "commit_c": "2880a0f991ec6d35b1d2ca114f8f420bcef8cba1",
+    "feat_commit": "08a4244a439279a7c716b6781824384e1d655d02",
+    "current_head_ref": "refs/heads/feature-isolated",
+    "main_ref": "2880a0f991ec6d35b1d2ca114f8f420bcef8cba1",
+    "main_files": [
+      "todo.txt",
+      "notes.txt"
+    ],
+    "feature_isolated_from_main": true
+  },
+  "omission_run": {
+    "commit_a": "9dff45a1a5bbd86c64f7c963d91f60deb5dc3d80",
+    "commit_b": "944fc2f7f41ae63f2b056272de027198f6e04809",
+    "commit_c": "2880a0f991ec6d35b1d2ca114f8f420bcef8cba1",
+    "feat_commit": "08a4244a439279a7c716b6781824384e1d655d02",
+    "current_head_ref": "refs/heads/main",
+    "main_ref": "08a4244a439279a7c716b6781824384e1d655d02",
+    "main_files": [
+      "todo.txt",
+      "notes.txt",
+      "feature.txt"
+    ],
+    "feature_isolated_from_main": false
+  },
+  "assertions": [
+    {
+      "fact": "Main branch remained unchanged at Commit C during feature development",
+      "passed": true,
+      "details": "Main ref: 2880a0f991ec6d35b1d2ca114f8f420bcef8cba1, Commit C: 2880a0f991ec6d35b1d2ca114f8f420bcef8cba1"
+    },
+    {
+      "fact": "Feature files are absent from working tree upon checking out main",
+      "passed": true,
+      "details": "Main branch files: ['todo.txt', 'notes.txt']"
+    },
+    {
+      "fact": "Feature commit created on dedicated branch pointer without polluting main",
+      "passed": true,
+      "details": "Feature commit SHA: 08a4244a439279a7c716b6781824384e1d655d02"
+    },
+    {
+      "fact": "Test fails as expected when decisive branching command is omitted",
+      "passed": true,
+      "details": "Omitted run main ref polluted: True"
+    }
+  ],
+  "status": "PASSED"
+}
