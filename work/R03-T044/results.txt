@@ -1,0 +1,13 @@
+=== Task R03-T044 Verification Results ===
+Status: PASSED
+Student: Shashi Kant Yadav (2601010329)
+Email: shashi.y26329@nst.rishihood.edu.in
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]
+
+Assertions:
+[PASS] Fact 1: Both workflows produce identical root tree objects from identical staged changes
+[PASS] Fact 2: Author identity is identically set to the specified override in both workflows
+[PASS] Fact 3: Committer field differs: updated to new identity in workflow 1, retained default identity in workflow 2
+[PASS] Fact 4: Repository config differs: .git/config updated in workflow 1, untouched in workflow 2
+[PASS] Fact 5: Subsequent commit without flags: workflow 1 continues new author, workflow 2 reverts to default author

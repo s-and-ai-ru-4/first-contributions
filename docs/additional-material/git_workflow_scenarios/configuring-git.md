@@ -74,3 +74,36 @@ We have dealt with only the user details till now while working with the config.
 3.  `color.ui` - to specify a boolean value for using colors in git's output.
 
 We have abstracted some details for ease of understanding. For further reading, head over to [git-scm.com](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration).
+
+## Comparing Git Identity Methods: `git config` vs `git commit --author`
+
+When you need to make a commit under a specific author identity, you can either configure the repository with `git config` or specify an author override directly on `git commit` using the `--author` flag.
+
+### Comparison Table
+
+| Attribute | `git config user.name/email` + `git commit` | `git commit --author="Name <email>"` |
+| :--- | :--- | :--- |
+| **Command Scope** | Persistent across repository (`.git/config`) or system (`~/.gitconfig`) | Temporary per-commit override |
+| **Preconditions** | Staged changes in index; write access to config file | Staged changes in index |
+| **Author Field (`%an <%ae>`)** | Updated to configured user identity | Set to `--author` argument value |
+| **Committer Field (`%cn <%ce>`)** | Updated to configured user identity | Retains the repository/environment default identity |
+| **Index / Worktree State** | Staged changes committed; working tree clean | Staged changes committed; working tree clean |
+| **Subsequent Commits** | Continue using newly configured identity | Revert back to repository/environment default identity |
+
+### Reproducible Example
+
+Suppose you want to commit staged changes as an alternate contributor without permanently overwriting your repository's default author settings:
+
+```bash
+# 1. Stage changes
+git add patch.txt
+
+# 2. Commit using the --author flag (temporary per-commit override)
+git commit --author="Contributor <contributor@example.invalid>" -m "Add patch"
+
+# 3. Inspect the resulting commit object to observe author vs committer
+git log -1 --format="Author: %an <%ae>%nCommitter: %cn <%ce>"
+```
+
+In the output above, notice that while the **Author** reflects the `--author` value, the **Committer** remains your original configured user. When you make the next commit without `--author`, Git automatically uses your original identity.
+

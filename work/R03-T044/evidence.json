@@ -1,0 +1,74 @@
+{
+  "task_id": "R03-T044",
+  "student": {
+    "name": "Shashi Kant Yadav",
+    "roll_no": "2601010329",
+    "email": "shashi.y26329@nst.rishihood.edu.in"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "inputs": {
+    "author_name": "Shashi Kant Yadav",
+    "author_email": "shashi.y26329@nst.rishihood.edu.in",
+    "default_branch": "main",
+    "feature_branch": "topic",
+    "override_name": "Reviewer Person",
+    "override_email": "reviewer@example.invalid",
+    "fixture1_commit_c": "10145d9184fd273ca3db7e4a9b5d84092b0ed9bf",
+    "fixture2_commit_c": "10145d9184fd273ca3db7e4a9b5d84092b0ed9bf"
+  },
+  "steps": [
+    {
+      "workflow": "workflow_1_git_config",
+      "commit": "f90fa3b2289302a714d82bfcbe4158af30d28ec6",
+      "tree": "7d5cce95ac2f46ef2fdc1bb6763390482e9e42e4",
+      "author": "Reviewer Person <reviewer@example.invalid>",
+      "committer": "Reviewer Person <reviewer@example.invalid>",
+      "config_user": "Reviewer Person"
+    },
+    {
+      "workflow": "workflow_2_author_flag",
+      "commit": "3a65b7e1f71242be2000d4e3546685ef29c3b7aa",
+      "tree": "7d5cce95ac2f46ef2fdc1bb6763390482e9e42e4",
+      "author": "Reviewer Person <reviewer@example.invalid>",
+      "committer": "Shashi Kant Yadav <shashi.y26329@nst.rishihood.edu.in>",
+      "config_user": "Shashi Kant Yadav"
+    }
+  ],
+  "assertions": [
+    {
+      "fact": "Both workflows produce identical root tree objects from identical staged changes",
+      "workflow_1_tree": "7d5cce95ac2f46ef2fdc1bb6763390482e9e42e4",
+      "workflow_2_tree": "7d5cce95ac2f46ef2fdc1bb6763390482e9e42e4",
+      "passed": true
+    },
+    {
+      "fact": "Author identity is identically set to the specified override in both workflows",
+      "expected_author": "Reviewer Person <reviewer@example.invalid>",
+      "workflow_1_author": "Reviewer Person <reviewer@example.invalid>",
+      "workflow_2_author": "Reviewer Person <reviewer@example.invalid>",
+      "passed": true
+    },
+    {
+      "fact": "Committer field differs: updated to new identity in workflow 1, retained default identity in workflow 2",
+      "workflow_1_committer": "Reviewer Person <reviewer@example.invalid>",
+      "workflow_2_committer": "Shashi Kant Yadav <shashi.y26329@nst.rishihood.edu.in>",
+      "passed": true
+    },
+    {
+      "fact": "Repository config differs: .git/config updated in workflow 1, untouched in workflow 2",
+      "workflow_1_config_user": "Reviewer Person",
+      "workflow_2_config_user": "Shashi Kant Yadav",
+      "passed": true
+    },
+    {
+      "fact": "Subsequent commit without flags: workflow 1 continues new author, workflow 2 reverts to default author",
+      "workflow_1_subsequent_author": "Reviewer Person <reviewer@example.invalid>",
+      "workflow_2_subsequent_author": "Shashi Kant Yadav <shashi.y26329@nst.rishihood.edu.in>",
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}
