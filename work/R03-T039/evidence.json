@@ -1,0 +1,86 @@
+{
+  "task_id": "R03-T039",
+  "student": {
+    "name": "Shashi Kant Yadav",
+    "roll_no": "2601010329",
+    "email": "shashi.y26329@nst.rishihood.edu.in"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "inputs": {
+    "author_name": "Shashi Kant Yadav",
+    "author_email": "shashi.y26329@nst.rishihood.edu.in",
+    "default_branch": "main",
+    "branch_to_reset": "topic",
+    "commit_a_content": "alpha\n",
+    "commit_b_content": "beta\n",
+    "commit_c_content": "one\n",
+    "commit_a_hash": "3efa2372b4cb84a1915bc3f56e56632603b01d3f",
+    "commit_b_hash": "207ec52f5cd6eac0f571cba4934533d6434fc0b9",
+    "commit_c_hash": "fb7ec033703ce039eb1ba8e3ae5da5c9d8626d41",
+    "tree_c_hash": "70d571a7a75867c09d38254b1252d5e2402adaa6"
+  },
+  "prerequisites": [
+    {
+      "prerequisite": "Current branch (HEAD) points to the branch intended to be reset (topic)",
+      "expected": "topic",
+      "actual": "topic",
+      "passed": true
+    },
+    {
+      "prerequisite": "Working tree and staging area are clean with no uncommitted changes",
+      "status_output": "",
+      "passed": true
+    },
+    {
+      "prerequisite": "Target reference (main) exists and resolves to target commit",
+      "expected_commit": "fb7ec033703ce039eb1ba8e3ae5da5c9d8626d41",
+      "actual_commit": "fb7ec033703ce039eb1ba8e3ae5da5c9d8626d41",
+      "passed": true
+    },
+    {
+      "prerequisite": "Repository configuration is scoped locally without modifying global config",
+      "local_user": "Shashi Kant Yadav",
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "step": "git_reset_hard_main",
+      "command": "git reset --hard main",
+      "output": "HEAD is now at fb7ec03 Commit C: add todo.txt"
+    }
+  ],
+  "assertions": [
+    {
+      "fact": "Branch topic commit reference matches target branch main Commit C",
+      "expected": "fb7ec033703ce039eb1ba8e3ae5da5c9d8626d41",
+      "actual": "fb7ec033703ce039eb1ba8e3ae5da5c9d8626d41",
+      "passed": true
+    },
+    {
+      "fact": "Branch topic root tree matches target branch main root tree",
+      "expected": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "actual": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "passed": true
+    },
+    {
+      "fact": "Working tree reflects Commit C files: notes.txt has alpha\\nbeta\\n and todo.txt has one\\n",
+      "notes_content": "alpha\nbeta\n",
+      "todo_content": "one\n",
+      "passed": true
+    },
+    {
+      "fact": "Working tree and staging area are clean after hard reset",
+      "status_output": "",
+      "passed": true
+    },
+    {
+      "fact": "Global Git configuration remained untouched throughout the test",
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}

@@ -16,3 +16,45 @@ git reset stage master --hard
 ```
 The above command will reset the `stage` branch with `master` and therefore make `stage` exactly same as `master`.
 You must be wondering about why `--hard` flag is used? This is to ignore all the changes which are or will be staged before/after the reset.
+
+## Prerequisites Checklist
+
+Before resetting a branch, make sure the following preconditions are met:
+
+1. **Current Branch (`HEAD`)**:
+   `git reset` acts on the currently checked-out branch. You must check out the branch you intend to reset first:
+   ```bash
+   git checkout <branch-to-reset>
+   ```
+2. **Working Tree and Staged Changes**:
+   Running `git reset --hard` will permanently discard any uncommitted or staged changes in your working tree. Check your working tree status before resetting:
+   ```bash
+   git status
+   ```
+   If you have uncommitted changes you want to keep, save them using `git stash` or commit them to a separate branch.
+3. **Valid Target Reference**:
+   Ensure the target branch or commit you want to reset to (e.g. `main` or `origin/main`) exists and is accessible locally:
+   ```bash
+   git rev-parse <target-branch>
+   ```
+4. **Configuration Scoping**:
+   Ensure test or repository-specific settings are scoped locally (`.git/config`) rather than modifying global user configurations.
+
+## Minimal Setup and Execution Example
+
+Here is a minimal, reproducible example showing how to reset branch `topic` to match branch `main`:
+
+```bash
+# 1. Switch to the branch you want to reset
+git checkout topic
+
+# 2. Verify that the working directory is clean
+git status
+
+# 3. Reset the current branch to match the target branch (main)
+git reset --hard main
+
+# 4. Verify that the branch ref now matches the target
+git log -1
+```
+

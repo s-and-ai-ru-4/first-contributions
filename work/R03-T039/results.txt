@@ -1,0 +1,19 @@
+=== Task R03-T039 Verification Results ===
+Status: PASSED
+Student: Shashi Kant Yadav (2601010329)
+Email: shashi.y26329@nst.rishihood.edu.in
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]
+
+Prerequisites Checked:
+[PASS] Prereq 1: Current branch (HEAD) points to the branch intended to be reset (topic)
+[PASS] Prereq 2: Working tree and staging area are clean with no uncommitted changes
+[PASS] Prereq 3: Target reference (main) exists and resolves to target commit
+[PASS] Prereq 4: Repository configuration is scoped locally without modifying global config
+
+Assertions:
+[PASS] Fact 1: Branch topic commit reference matches target branch main Commit C
+[PASS] Fact 2: Branch topic root tree matches target branch main root tree
+[PASS] Fact 3: Working tree reflects Commit C files: notes.txt has alpha\nbeta\n and todo.txt has one\n
+[PASS] Fact 4: Working tree and staging area are clean after hard reset
+[PASS] Fact 5: Global Git configuration remained untouched throughout the test
