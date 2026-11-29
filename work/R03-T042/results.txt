@@ -1,0 +1,21 @@
+=== Task R03-T042 Verification Results ===
+Status: PASSED
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]
+
+Assertions:
+[PASS] Fact 1: Recovered HEAD commit hash matches original Commit C
+  Expected: 7e8f6e0a373d6a9e48d27250177582a2077943a7
+  Actual:   7e8f6e0a373d6a9e48d27250177582a2077943a7
+[PASS] Fact 2: Recovered root tree hash matches original Commit C tree hash
+  Expected: 70d571a7a75867c09d38254b1252d5e2402adaa6
+  Actual:   70d571a7a75867c09d38254b1252d5e2402adaa6
+[PASS] Fact 3: Restored file contents match expected strings exactly
+  Expected: {'notes.txt': 'alpha\nbeta\n', 'todo.txt': 'one\n'}
+  Actual:   {'notes.txt': 'alpha\nbeta\n', 'todo.txt': 'one\n'}
+[PASS] Fact 4: Commit count on main branch restored to 3 commits
+  Expected: 3
+  Actual:   3
+[PASS] Fact 5: Topic branch remained untouched pointing at Commit B
+  Expected: 5ca0479b65d74475d27b2d52a257cd40f6c1f698
+  Actual:   5ca0479b65d74475d27b2d52a257cd40f6c1f698

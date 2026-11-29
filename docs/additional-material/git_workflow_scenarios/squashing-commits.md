@@ -84,3 +84,51 @@ commit message 2
 That you can freely change before you decide to exit the editor to save these changes.
 
 Running git log again should show you the commit message you entered before exiting the screen with the commits combined into one.
+
+# How do you undo an accidental squash? (Recovery)
+
+If you made a mistake during interactive rebasing or squashed commits by accident, you can restore your original commits using Git's reference log mechanism.
+
+Git saves the reference of your branch tip before starting an interactive rebase in `ORIG_HEAD` and records all previous positions of `HEAD` in the reflog.
+
+### 1. Identify the recovery point
+
+Review your recent repository history and reference points using `git log` or `git reflog`:
+
+```
+git reflog
+```
+
+You can also inspect `git log` of the pre-rebase state directly:
+
+```
+git log ORIG_HEAD
+```
+
+### 2. Restore the original commit state
+
+To undo the squash and reset your branch to its exact state before the rebase started, run:
+
+```
+git reset --hard ORIG_HEAD
+```
+
+If `ORIG_HEAD` has been overwritten by subsequent operations, locate the commit SHA prior to the rebase in `git reflog` and reset to that commit instead:
+
+```
+git reset --hard HEAD@{1}
+```
+
+### 3. Verification
+
+Run `git log` to verify that all original commits, messages, and commit histories have been restored:
+
+```
+git log
+```
+
+### What cannot be recovered
+
+- **Uncommitted working directory changes**: `git reset --hard` resets the working tree. Any unstaged or uncommitted changes present before the squash/reset that were never committed cannot be recovered through the reflog.
+- **Expired reflog entries**: Git periodically prunes unreachable commits (controlled by `gc.reflogExpire`, default 90 days for reachable commits and 30 days for unreachable commits). Once pruned or if garbage collection (`git gc --prune=now`) has been run, discarded commit objects can no longer be retrieved.
+

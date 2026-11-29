@@ -1,0 +1,76 @@
+{
+  "task_id": "R03-T042",
+  "student": {
+    "name": "Shashi Kant Yadav",
+    "email": "shashi.y26329@nst.rishihood.edu.in"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "inputs": {
+    "author_name": "Shashi Kant Yadav",
+    "author_email": "shashi.y26329@nst.rishihood.edu.in",
+    "initial_branch": "main",
+    "commit_a_content": "alpha\n",
+    "commit_b_content": "beta\n",
+    "commit_c_content": "one\n",
+    "topic_branch_point": "Commit B",
+    "commit_a_hash": "327694bf9fdcb2b032f817a7c986103d50d19b9b",
+    "commit_b_hash": "5ca0479b65d74475d27b2d52a257cd40f6c1f698",
+    "commit_c_hash": "7e8f6e0a373d6a9e48d27250177582a2077943a7",
+    "tree_c_hash": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "orig_head_hash": "7e8f6e0a373d6a9e48d27250177582a2077943a7"
+  },
+  "steps": [
+    {
+      "step": "squash_mistake",
+      "squashed_commit_hash": "840df11dbfc218a63fb7119e282c4e95df94c887",
+      "rev_count_after_squash": "2"
+    },
+    {
+      "step": "recovery",
+      "command": "git reset --hard ORIG_HEAD",
+      "output": "HEAD is now at 7e8f6e0 Commit C: add todo.txt"
+    }
+  ],
+  "assertions": [
+    {
+      "fact": "Recovered HEAD commit hash matches original Commit C",
+      "expected": "7e8f6e0a373d6a9e48d27250177582a2077943a7",
+      "actual": "7e8f6e0a373d6a9e48d27250177582a2077943a7",
+      "passed": true
+    },
+    {
+      "fact": "Recovered root tree hash matches original Commit C tree hash",
+      "expected": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "actual": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "passed": true
+    },
+    {
+      "fact": "Restored file contents match expected strings exactly",
+      "expected": {
+        "notes.txt": "alpha\nbeta\n",
+        "todo.txt": "one\n"
+      },
+      "actual": {
+        "notes.txt": "alpha\nbeta\n",
+        "todo.txt": "one\n"
+      },
+      "passed": true
+    },
+    {
+      "fact": "Commit count on main branch restored to 3 commits",
+      "expected": "3",
+      "actual": "3",
+      "passed": true
+    },
+    {
+      "fact": "Topic branch remained untouched pointing at Commit B",
+      "expected": "5ca0479b65d74475d27b2d52a257cd40f6c1f698",
+      "actual": "5ca0479b65d74475d27b2d52a257cd40f6c1f698",
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}
