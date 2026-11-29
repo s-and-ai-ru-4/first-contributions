@@ -1,0 +1,51 @@
+{
+  "task_id": "R03-T033",
+  "student": {
+    "name": "Krrish Raj",
+    "enrollment": "2601010426",
+    "section": "C",
+    "lab": "Lab 2"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "inputs": {
+    "commit_a_hash": "f05551e631ece1900029beb48cfe3d3eb499bd22",
+    "commit_b_hash": "9ba76e30d12fbc0942716198a9af521e119f2153",
+    "commit_c_hash": "bcb74f6706a499f75e16571a47ff0101ad3862cc",
+    "tree_c_hash": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "mistake_commit_hash": "9ba76e30d12fbc0942716198a9af521e119f2153",
+    "orig_head_hash": "bcb74f6706a499f75e16571a47ff0101ad3862cc",
+    "recovered_commit_hash": "bcb74f6706a499f75e16571a47ff0101ad3862cc",
+    "recovered_tree_hash": "70d571a7a75867c09d38254b1252d5e2402adaa6"
+  },
+  "assertions": [
+    {
+      "fact": "Recovered HEAD commit hash matches original Commit C SHA",
+      "passed": true,
+      "details": "Expected: bcb74f6706a499f75e16571a47ff0101ad3862cc, Actual: bcb74f6706a499f75e16571a47ff0101ad3862cc"
+    },
+    {
+      "fact": "Recovered root tree hash matches original Commit C tree hash",
+      "passed": true,
+      "details": "Expected: 70d571a7a75867c09d38254b1252d5e2402adaa6, Actual: 70d571a7a75867c09d38254b1252d5e2402adaa6"
+    },
+    {
+      "fact": "Restored file contents match expected strings exactly",
+      "passed": true,
+      "details": "notes.txt: 'alpha\\nbeta\\n', todo.txt: 'one\\n'"
+    },
+    {
+      "fact": "Topic branch pointer remained safely at Commit B",
+      "passed": true,
+      "details": "Expected: 9ba76e30d12fbc0942716198a9af521e119f2153, Actual: 9ba76e30d12fbc0942716198a9af521e119f2153"
+    },
+    {
+      "fact": "Working tree and index are clean with zero unstaged changes",
+      "passed": true,
+      "details": "Status output length: 0"
+    }
+  ],
+  "status": "PASSED"
+}
