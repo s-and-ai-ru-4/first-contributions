@@ -1,0 +1,21 @@
+=== Task R03-T029 Verification Results ===
+Status: PASSED
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]
+
+Assertions Verified:
+[PASS] Fact 1: Cached file untracked from Git index while preserving working tree copy
+  Details: Index tracking: '', File exists: True
+[PASS] Fact 2: Files matching .gitignore patterns are omitted from untracked status
+  Details: Status output: ''
+[PASS] Fact 3: All repository preconditions verified and asserted explicitly
+  Details: WorkTree: true, Branch: main, Pre-tracked: debug.log
+[PASS] Fact 4: Excludes configuration maintained locally; user global config left untouched
+  Details: Local config: /var/folders/g8/fwgpk_290mncv5fk2g398jyr0000gn/T/tmpbf_klgkm/.gitignore_custom, Global isolated: True
+[PASS] Fact 5: Topic branch remained untouched pointing at Commit B
+  Details: Expected: e09fbac3d62977a958b1293eac7bec186566926b, Actual: e09fbac3d62977a958b1293eac7bec186566926b
+
+Preconditions & Exclusions Verified:
+- Work Tree: true
+- Untracked via --cached: True
+- Status Cleanliness: True
