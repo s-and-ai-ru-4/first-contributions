@@ -1,0 +1,22 @@
+=== Task R03-T032 Verification Results ===
+Status: PASSED
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]
+
+Assertions Verified:
+[PASS] Fact 1: Topic commit parent transitioned from Commit B to Commit C (main tip)
+  Details: Pre-rebase parent: e108c3a0f7385cab920fca499813b65f716d8ea3 (Commit B), Post-rebase parent: 040f4ad4d9400c073dd8a8731f03d7cdcf8268b2 (Commit C)
+[PASS] Fact 2: Rebase regenerated commit SHA dynamically for replayed commit
+  Details: Pre-rebase commit D: 1a9997597eec49d29b9a5a0734871d2336b65670, Post-rebase commit D': f5cabb31b94af177b514efe3ca99c3b58e4de347
+[PASS] Fact 3: Main branch reference was unaffected by rebase
+  Details: Main ref before: 040f4ad4d9400c073dd8a8731f03d7cdcf8268b2, after: 040f4ad4d9400c073dd8a8731f03d7cdcf8268b2
+[PASS] Fact 4: Working tree files correctly reflect combined main and topic contents
+  Details: Files present: ['notes.txt', 'todo.txt', 'topic.txt']
+[PASS] Fact 5: Index is clean with zero unresolved changes after rebase
+  Details: Status output length: 0
+
+State Transitions Confirmed:
+- HEAD Ref: refs/heads/topic -> refs/heads/topic
+- Topic Parent: e108c3a0 (Commit B) -> 040f4ad4 (Commit C)
+- Topic SHA: 1a999759 -> f5cabb31
+- Main Tip: 040f4ad4 (Unchanged)

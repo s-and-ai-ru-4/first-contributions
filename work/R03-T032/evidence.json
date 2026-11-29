@@ -1,0 +1,64 @@
+{
+  "task_id": "R03-T032",
+  "student": {
+    "name": "Krrish Raj",
+    "enrollment": "2601010426",
+    "section": "C",
+    "lab": "Lab 2"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "repository_setup": {
+    "author": "Course Student <student@example.invalid>",
+    "commit_a": "63c5fa7a5b70981622854d2bb1b33115d7314510",
+    "commit_b": "e108c3a0f7385cab920fca499813b65f716d8ea3",
+    "commit_c": "040f4ad4d9400c073dd8a8731f03d7cdcf8268b2",
+    "pre_rebase_topic_commit": "1a9997597eec49d29b9a5a0734871d2336b65670",
+    "post_rebase_topic_commit": "f5cabb31b94af177b514efe3ca99c3b58e4de347"
+  },
+  "transitions": {
+    "pre_head_ref": "refs/heads/topic",
+    "post_head_ref": "refs/heads/topic",
+    "pre_parent": "e108c3a0f7385cab920fca499813b65f716d8ea3",
+    "post_parent": "040f4ad4d9400c073dd8a8731f03d7cdcf8268b2",
+    "pre_files": [
+      "notes.txt",
+      "topic.txt"
+    ],
+    "post_files": [
+      "notes.txt",
+      "todo.txt",
+      "topic.txt"
+    ]
+  },
+  "assertions": [
+    {
+      "fact": "Topic commit parent transitioned from Commit B to Commit C (main tip)",
+      "passed": true,
+      "details": "Pre-rebase parent: e108c3a0f7385cab920fca499813b65f716d8ea3 (Commit B), Post-rebase parent: 040f4ad4d9400c073dd8a8731f03d7cdcf8268b2 (Commit C)"
+    },
+    {
+      "fact": "Rebase regenerated commit SHA dynamically for replayed commit",
+      "passed": true,
+      "details": "Pre-rebase commit D: 1a9997597eec49d29b9a5a0734871d2336b65670, Post-rebase commit D': f5cabb31b94af177b514efe3ca99c3b58e4de347"
+    },
+    {
+      "fact": "Main branch reference was unaffected by rebase",
+      "passed": true,
+      "details": "Main ref before: 040f4ad4d9400c073dd8a8731f03d7cdcf8268b2, after: 040f4ad4d9400c073dd8a8731f03d7cdcf8268b2"
+    },
+    {
+      "fact": "Working tree files correctly reflect combined main and topic contents",
+      "passed": true,
+      "details": "Files present: ['notes.txt', 'todo.txt', 'topic.txt']"
+    },
+    {
+      "fact": "Index is clean with zero unresolved changes after rebase",
+      "passed": true,
+      "details": "Status output length: 0"
+    }
+  ],
+  "status": "PASSED"
+}

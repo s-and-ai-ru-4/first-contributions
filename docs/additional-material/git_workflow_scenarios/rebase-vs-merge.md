@@ -88,3 +88,89 @@ git config --global pull.rebase true
 
 **NOTE: Setting the global option ensures your local branches stay clean and linear without unnecessary merge commits.**
 
+---
+
+## State Transition: Rebase vs Merge (Internal Git State)
+
+When executing `git rebase` or `git merge`, Git modifies internal references (`HEAD`, branch pointers), commit ancestry, the index (staging area), and the working tree.
+
+### Scenario Setup
+
+Consider a repository with `main` at Commit C (`todo.txt`), and a feature branch `topic` created at Commit B (`notes.txt`):
+
+```text
+Commit A (notes.txt: "alpha\n")
+   ↓
+Commit B (notes.txt: "alpha\nbeta\n")  ← refs/heads/topic (fork point)
+   ↓                                       \
+Commit C (todo.txt: "one\n") [main]         → Commit D (topic.txt: "feature work\n") [topic, HEAD]
+```
+
+---
+
+### Before Rebase State
+
+```text
+Refs & HEAD:
+  HEAD             -> refs/heads/topic
+  refs/heads/topic -> Commit D (parent: Commit B)
+  refs/heads/main  -> Commit C (parent: Commit B)
+
+Index & Working Tree:
+  Staged Files     : Clean (matches Commit D)
+  Working Tree     : notes.txt ("alpha\nbeta\n"), topic.txt ("feature work\n")
+```
+
+---
+
+### Executing the Rebase
+
+```bash
+# Switch to feature branch
+git switch topic
+# or: git checkout topic
+
+# Rebase feature branch on top of main
+git rebase main
+```
+
+---
+
+### After Rebase State (Transition Result)
+
+```text
+Commit Graph:
+Commit A -> Commit B -> Commit C (main) -> Commit D' (topic, HEAD)
+
+Refs & HEAD:
+  HEAD             -> refs/heads/topic
+  refs/heads/topic -> Commit D' (new SHA; parent: Commit C)
+  refs/heads/main  -> Commit C (unchanged)
+
+Index & Working Tree:
+  Staged Files     : Clean (matches Commit D')
+  Working Tree     : notes.txt ("alpha\nbeta\n"), todo.txt ("one\n"), topic.txt ("feature work\n")
+```
+
+### State Transition Summary Table
+
+| Git Component | Before Rebase (`git switch topic`) | After Rebase (`git rebase main`) | Verification Command |
+| :--- | :--- | :--- | :--- |
+| **HEAD** | Points to `refs/heads/topic` | Points to `refs/heads/topic` | `git symbolic-ref HEAD` |
+| **Topic Ref** | Points to Commit D (parent B) | Points to new Commit D' (parent C) | `git rev-parse refs/heads/topic` |
+| **Main Ref** | Points to Commit C | Points to Commit C (untouched) | `git rev-parse refs/heads/main` |
+| **Ancestry** | `HEAD~1` is Commit B | `HEAD~1` is Commit C | `git rev-parse HEAD~1` |
+| **Working Tree** | `notes.txt`, `topic.txt` | `notes.txt`, `todo.txt`, `topic.txt` | `git ls-files` / file existence |
+| **Index Status** | Clean (`git status --porcelain` empty) | Clean (`git status --porcelain` empty) | `git status --porcelain` |
+
+---
+
+### Automated Verification
+
+An automated check reproducing this exact state transition is implemented in [`work/R03-T032/check.py`](../../work/R03-T032/check.py). Run it using:
+
+```bash
+python3 work/R03-T032/check.py
+```
+
+
