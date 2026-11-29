@@ -1,0 +1,51 @@
+{
+  "task_id": "R03-T029",
+  "student": {
+    "name": "Krrish Raj",
+    "enrollment": "2601010426",
+    "section": "C",
+    "lab": "Lab 2"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "preconditions": {
+    "inside_work_tree": "true",
+    "current_branch": "main",
+    "tracked_before": "debug.log"
+  },
+  "post_actions": {
+    "tracked_after": "",
+    "status_clean": true,
+    "local_excludes": "/var/folders/g8/fwgpk_290mncv5fk2g398jyr0000gn/T/tmpbf_klgkm/.gitignore_custom"
+  },
+  "assertions": [
+    {
+      "fact": "Cached file untracked from Git index while preserving working tree copy",
+      "passed": true,
+      "details": "Index tracking: '', File exists: True"
+    },
+    {
+      "fact": "Files matching .gitignore patterns are omitted from untracked status",
+      "passed": true,
+      "details": "Status output: ''"
+    },
+    {
+      "fact": "All repository preconditions verified and asserted explicitly",
+      "passed": true,
+      "details": "WorkTree: true, Branch: main, Pre-tracked: debug.log"
+    },
+    {
+      "fact": "Excludes configuration maintained locally; user global config left untouched",
+      "passed": true,
+      "details": "Local config: /var/folders/g8/fwgpk_290mncv5fk2g398jyr0000gn/T/tmpbf_klgkm/.gitignore_custom, Global isolated: True"
+    },
+    {
+      "fact": "Topic branch remained untouched pointing at Commit B",
+      "passed": true,
+      "details": "Expected: e09fbac3d62977a958b1293eac7bec186566926b, Actual: e09fbac3d62977a958b1293eac7bec186566926b"
+    }
+  ],
+  "status": "PASSED"
+}

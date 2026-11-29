@@ -71,3 +71,57 @@ To undo `git rm --cached filename`, use:
 ```sh
 git add filename
 ```
+
+---
+
+## Precondition Checklist for Managing .gitignore
+
+Before configuring `.gitignore` or modifying tracked index entries, ensure your repository satisfies the following preconditions:
+
+| Prerequisite | Required State | How to Verify |
+| :--- | :--- | :--- |
+| **Active Git Repository** | Initialized repository with at least one commit | `git rev-parse --is-inside-work-tree` |
+| **Current Branch** | Checked out on the branch where exclusion applies | `git branch --show-current` |
+| **Clean Staged Changes** | No uncommitted merge or staging conflicts | `git status --porcelain` |
+| **Tracked vs Untracked** | Be aware that `.gitignore` only excludes **untracked** files | `git ls-files <filename>` |
+| **Local Config Isolation** | Global exclusions (`core.excludesfile`) configured without contaminating global settings | `git config --get core.excludesfile` |
+
+### Minimal Setup & Untracking Workflow Example
+
+Suppose a temporary log file `debug.log` was accidentally committed, and you want to ignore it along with future `.log` files:
+
+1. **Verify the file is currently tracked by Git:**
+   ```bash
+   git ls-files debug.log
+   ```
+2. **Add the ignore pattern to `.gitignore`:**
+   ```bash
+   echo "*.log" >> .gitignore
+   git add .gitignore
+   ```
+3. **Untrack the file from Git's index without deleting it locally:**
+   ```bash
+   git rm --cached debug.log
+   ```
+4. **Commit the changes:**
+   ```bash
+   git commit -m "chore: untrack debug.log and configure .gitignore"
+   ```
+5. **Verify that the file is preserved in your workspace but ignored by Git:**
+   ```bash
+   # File still exists on disk:
+   ls -la debug.log
+   # File is absent from Git tracking index:
+   git ls-files debug.log
+   # Working tree reports clean status:
+   git status --porcelain
+   ```
+
+### Automated Verification
+
+This precondition checklist and minimal setup workflow is verified in an isolated test environment:
+
+```bash
+python3 work/R03-T029/check.py
+```
+
