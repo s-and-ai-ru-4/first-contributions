@@ -1,0 +1,73 @@
+{
+  "task_id": "R03-T040",
+  "student": {
+    "name": "Shashi Kant Yadav",
+    "roll_no": "2601010329",
+    "email": "shashi.y26329@nst.rishihood.edu.in"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "inputs": {
+    "author_name": "Shashi Kant Yadav",
+    "author_email": "shashi.y26329@nst.rishihood.edu.in",
+    "default_branch": "main",
+    "deleted_branch": "topic",
+    "commit_a_content": "alpha\n",
+    "commit_b_content": "beta\n",
+    "commit_c_content": "one\n",
+    "commit_a_hash": "fd0cd954a68a7ff48969e8fc091ca333cb80f84d",
+    "commit_b_hash": "1f86ee02afe167fb30735d4bbbb580dd298884af",
+    "commit_c_hash": "b758b53b90c1aff8fdc32a890d1bcd23ea1455bf",
+    "tree_c_hash": "70d571a7a75867c09d38254b1252d5e2402adaa6"
+  },
+  "predictions": {
+    "ref_state": "refs/heads/topic will be deleted successfully by git branch -d because commit B is reachable from main",
+    "object_state": "Commit B object will remain preserved in object store as an ancestor of main",
+    "worktree_state": "main index and worktree will remain unchanged containing notes.txt and todo.txt"
+  },
+  "steps": [
+    {
+      "step": "checkout_main",
+      "command": "git checkout main",
+      "output": ""
+    },
+    {
+      "step": "delete_branch_topic",
+      "command": "git branch -d topic",
+      "output": "Deleted branch topic (was 1f86ee0)."
+    }
+  ],
+  "assertions": [
+    {
+      "fact": "Reference refs/heads/topic is deleted from the repository",
+      "returncode": 128,
+      "passed": true
+    },
+    {
+      "fact": "Underlying Commit B object remains preserved in Git object store",
+      "commit_b_hash": "1f86ee02afe167fb30735d4bbbb580dd298884af",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "fact": "Commit B is reachable as an ancestor of refs/heads/main",
+      "passed": true
+    },
+    {
+      "fact": "Branch refs/heads/main remains fixed at Commit C with identical tree",
+      "expected_commit": "b758b53b90c1aff8fdc32a890d1bcd23ea1455bf",
+      "actual_commit": "b758b53b90c1aff8fdc32a890d1bcd23ea1455bf",
+      "expected_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "actual_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "passed": true
+    },
+    {
+      "fact": "Working tree retains Commit C files cleanly (notes.txt = alpha\\nbeta\\n, todo.txt = one\\n)",
+      "status_output": "",
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}

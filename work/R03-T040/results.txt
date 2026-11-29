@@ -1,0 +1,18 @@
+=== Task R03-T040 Verification Results ===
+Status: PASSED
+Student: Shashi Kant Yadav (2601010329)
+Email: shashi.y26329@nst.rishihood.edu.in
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]
+
+Predictions Checked Against Real State:
+  ref_state: refs/heads/topic will be deleted successfully by git branch -d because commit B is reachable from main
+  object_state: Commit B object will remain preserved in object store as an ancestor of main
+  worktree_state: main index and worktree will remain unchanged containing notes.txt and todo.txt
+
+Assertions:
+[PASS] Fact 1: Reference refs/heads/topic is deleted from the repository
+[PASS] Fact 2: Underlying Commit B object remains preserved in Git object store
+[PASS] Fact 3: Commit B is reachable as an ancestor of refs/heads/main
+[PASS] Fact 4: Branch refs/heads/main remains fixed at Commit C with identical tree
+[PASS] Fact 5: Working tree retains Commit C files cleanly (notes.txt = alpha\nbeta\n, todo.txt = one\n)
