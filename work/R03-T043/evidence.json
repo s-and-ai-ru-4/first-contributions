@@ -1,0 +1,71 @@
+{
+  "task_id": "R03-T043",
+  "student": {
+    "name": "Shashi Kant Yadav",
+    "roll_no": "2601010329",
+    "email": "shashi.y26329@nst.rishihood.edu.in"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "inputs": {
+    "author_name": "Shashi Kant Yadav",
+    "author_email": "shashi.y26329@nst.rishihood.edu.in",
+    "default_branch": "main",
+    "feature_branch": "topic",
+    "commit_a_content": "alpha\n",
+    "commit_b_content": "beta\n",
+    "commit_c_content": "one\n",
+    "commit_a_hash": "ac0afb35a40c9dd4119edb8ed1fbcb537af887c9",
+    "commit_b_hash": "3355cf73ec17a425c34432650b8e87048ecfabed",
+    "commit_c_hash": "c76329a0803ac5b283a18934a9581b4832a8bc72",
+    "tree_c_hash": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "origin_main_before": "c76329a0803ac5b283a18934a9581b4832a8bc72",
+    "origin_topic_before": "3355cf73ec17a425c34432650b8e87048ecfabed"
+  },
+  "steps": [
+    {
+      "step": "git_commit_amend_on_topic",
+      "amended_commit_hash": "bb04825910b524950c34f4329c08575f639d1445",
+      "output": "[topic bb04825] Commit B amended: append beta and gamma\n Date: Sun Nov 29 12:08:20 2026 +0530\n 1 file changed, 2 insertions(+)"
+    }
+  ],
+  "assertions": [
+    {
+      "fact": "Intended local ref (refs/heads/topic) changed to new amended commit",
+      "initial_commit_b": "3355cf73ec17a425c34432650b8e87048ecfabed",
+      "amended_commit": "bb04825910b524950c34f4329c08575f639d1445",
+      "passed": true
+    },
+    {
+      "fact": "Unrelated local ref (refs/heads/main) remained fixed at Commit C",
+      "expected_commit": "c76329a0803ac5b283a18934a9581b4832a8bc72",
+      "actual_commit": "c76329a0803ac5b283a18934a9581b4832a8bc72",
+      "expected_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "actual_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "passed": true
+    },
+    {
+      "fact": "Unrelated remote-tracking ref (refs/remotes/origin/main) remained fixed at Commit C",
+      "expected": "c76329a0803ac5b283a18934a9581b4832a8bc72",
+      "actual": "c76329a0803ac5b283a18934a9581b4832a8bc72",
+      "passed": true
+    },
+    {
+      "fact": "Remote tracking ref (refs/remotes/origin/topic) diverged from local topic and stayed at Commit B",
+      "expected_remote_topic": "3355cf73ec17a425c34432650b8e87048ecfabed",
+      "actual_remote_topic": "3355cf73ec17a425c34432650b8e87048ecfabed",
+      "passed": true
+    },
+    {
+      "fact": "Working tree and file contents strictly preserved across branches",
+      "topic_notes": "alpha\nbeta\ngamma\n",
+      "topic_has_todo": false,
+      "main_notes": "alpha\nbeta\n",
+      "main_todo": "one\n",
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}

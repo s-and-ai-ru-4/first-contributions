@@ -1,0 +1,13 @@
+=== Task R03-T043 Verification Results ===
+Status: PASSED
+Student: Shashi Kant Yadav (2601010329)
+Email: shashi.y26329@nst.rishihood.edu.in
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.5 (v3.14.5:5607950ef23, May 10 2026, 07:38:09) [Clang 21.0.0 (clang-2100.0.123.102)]
+
+Assertions:
+[PASS] Fact 1: Intended local ref (refs/heads/topic) changed to new amended commit
+[PASS] Fact 2: Unrelated local ref (refs/heads/main) remained fixed at Commit C
+[PASS] Fact 3: Unrelated remote-tracking ref (refs/remotes/origin/main) remained fixed at Commit C
+[PASS] Fact 4: Remote tracking ref (refs/remotes/origin/topic) diverged from local topic and stayed at Commit B
+[PASS] Fact 5: Working tree and file contents strictly preserved across branches

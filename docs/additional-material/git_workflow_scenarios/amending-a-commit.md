@@ -48,6 +48,45 @@ But since what we want to achieve here is to amend the previous commit, we would
 
 That way, both changes would be in one single commit.
 
+## Which branch is affected? Local and remote reference semantics
+
+When you run `git commit --amend`, Git amends **only the current branch (`HEAD`)**. It replaces the latest commit on the branch you currently have checked out, creating a new commit with a new commit SHA and updating that branch's reference. Other local branches and remote-tracking references remain completely untouched.
+
+### Example: Current branch `topic` vs default branch `main`
+
+Suppose your repository has two branches:
+- Default branch: `main` (`refs/heads/main`), pointing to commit `C`.
+- Feature branch: `topic` (`refs/heads/topic`), branched earlier at commit `B`.
+- Remote repository `origin` tracking both branches: `refs/remotes/origin/main` (at commit `C`) and `refs/remotes/origin/topic` (at commit `B`).
+
+If you switch to `topic`:
+
+```bash
+git checkout topic
+```
+
+and amend the latest commit on `topic` after staging changes:
+
+```bash
+git add <filename>
+git commit --amend -m "Updated commit message on topic"
+```
+
+Here is what happens to your Git references:
+
+1. **Intended local ref (`refs/heads/topic`) updates**:
+   The commit pointer for `topic` moves from `B` to the new amended commit `B'`.
+2. **Unrelated local ref (`refs/heads/main`) stays fixed**:
+   The default branch `main` remains unchanged and continues to point to commit `C`.
+3. **Unrelated remote-tracking ref (`refs/remotes/origin/main`) stays fixed**:
+   The remote tracking reference for `main` remains firmly at commit `C`.
+4. **Remote-tracking ref (`refs/remotes/origin/topic`) diverges**:
+   Because local `refs/heads/topic` now points to `B'`, while `refs/remotes/origin/topic` still points to `B`, local `topic` and remote `origin/topic` have diverged.
+   To synchronize without affecting `main` or any other branch, push specifying the target branch:
+   ```bash
+   git push --force-with-lease origin topic
+   ```
+
 ## Modifying commits on remote
 
 If the commit that you like to amend has been already pushed to the remote, amending this commit will lead to your local history being diverged from the remote (since you basically create a new commit and replace the amended one). Since you want to change the commit on the remote, you need to overwrite the remotes history on your branch. To achieve that, follow the same procedure as described above, but use force push when pushing your commit to the remote.
