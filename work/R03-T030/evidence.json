@@ -1,0 +1,44 @@
+{
+  "task_id": "R03-T030",
+  "student": {
+    "name": "Krrish Raj",
+    "enrollment": "2601010426",
+    "section": "C",
+    "lab": "Lab 2"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "exercise_verification": {
+    "commit_a": "24eb77331c4755bbc53e3681831a4f015f131e05",
+    "commit_b": "da460dbd6a1ee20d9b06cb76619dc630083f6c74",
+    "commit_c": "d12783431794c7def4f4dc89f5fdf7ee0f96f8f0",
+    "commit_d": "c4fea72e4a27840ef21fdfbbbcbff440dc692c52",
+    "configured_author": "Alice Contributor <alice@example.org>",
+    "cat_file_header": "tree 8499620eb25d987700fd47f6dc26b46af83c10bc\nparent d12783431794c7def4f4dc89f5fdf7ee0f96f8f0\nauthor Alice Contributor <alice@example.org> 1795989509 +0530\ncommitter Alice Contributor <alice@example.org> 1795989509 +0530"
+  },
+  "assertions": [
+    {
+      "fact": "Existing commit hash and tree remain immutable after git config execution",
+      "passed": true,
+      "details": "Pre SHA: d12783431794c7def4f4dc89f5fdf7ee0f96f8f0, Post SHA: d12783431794c7def4f4dc89f5fdf7ee0f96f8f0"
+    },
+    {
+      "fact": "Index and working tree remain completely clean after git config execution",
+      "passed": true,
+      "details": "Status output length: 0"
+    },
+    {
+      "fact": "Subsequent commit object dynamically embeds the configured user identity",
+      "passed": true,
+      "details": "Commit object header contains author 'Alice Contributor <alice@example.org>'"
+    },
+    {
+      "fact": "Topic branch remained untouched at Commit B",
+      "passed": true,
+      "details": "Expected: da460dbd6a1ee20d9b06cb76619dc630083f6c74, Actual: da460dbd6a1ee20d9b06cb76619dc630083f6c74"
+    }
+  ],
+  "status": "PASSED"
+}
