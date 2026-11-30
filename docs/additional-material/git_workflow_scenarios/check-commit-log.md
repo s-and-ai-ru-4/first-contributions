@@ -33,5 +33,33 @@ Date:   Mon Jun 3 23:06:05 2024 -0600
 - Limit number of commits in log: <i>(In this case, `5`)</i><br> 
     `git log -n 5`
 
+## Recover a topic branch that moved back one commit
+
+In a temporary repository, suppose `topic` pointed at C, the commit that
+added `todo.txt`, and was accidentally reset to B. `git log -- todo.txt`
+is now empty on `topic`. If C is still reachable from `main`, find the
+recovery point with:
+
+```bash
+git switch topic
+git log --all --oneline -- todo.txt
+recovery=$(git log -1 --format=%H main -- todo.txt)
+git show "${recovery}:todo.txt"
+```
+
+After verifying the commit and file contents, restore the local topic
+branch and check that it has the recovered tree:
+
+```bash
+git reset --keep "$recovery"
+git rev-parse HEAD^{tree} "${recovery}^{tree}"
+git status --short
+```
+
+The two tree IDs should match and the status output should be empty in
+this exercise. `git log --all` can find commits reachable from refs. It
+cannot recover edits that were never committed. If no ref reaches the
+missing commit, consult `git reflog` while its entry is still available.
+
 ## Refer
 - [Official documentation](https://git-scm.com/docs/git-log)
