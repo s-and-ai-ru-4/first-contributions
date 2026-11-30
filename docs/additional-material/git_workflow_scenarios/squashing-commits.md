@@ -84,3 +84,30 @@ commit message 2
 That you can freely change before you decide to exit the editor to save these changes.
 
 Running git log again should show you the commit message you entered before exiting the screen with the commits combined into one.
+
+## Squash a local topic branch without moving main
+
+In a temporary repository, let `refs/heads/main` point to commit C and
+`refs/heads/topic` point to its parent B. If A and B are the two commits on
+`topic` and A is the root commit, run:
+
+```bash
+git switch topic
+git log --oneline refs/heads/topic
+git rev-parse refs/heads/main
+git rebase -i --root
+```
+
+Leave A marked `pick` and change B to `squash`. Save the todo list, then
+save the combined commit message. The following commands show one commit on
+`topic` and the same `main` commit ID as before:
+
+```bash
+git log --oneline refs/heads/topic
+git rev-parse refs/heads/main
+```
+
+With `HEAD` pointing to `refs/heads/topic`, the rebase updates that local
+branch and preserves its file contents. `refs/heads/main` still points to C.
+No remote is needed. If you already have a remote-tracking ref such as
+`refs/remotes/origin/topic`, the local rebase leaves that ref unchanged.
