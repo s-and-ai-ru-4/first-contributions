@@ -1,0 +1,29 @@
+{
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "inputs": {
+    "commands": [
+      "git log main",
+      "git log main ^topic"
+    ]
+  },
+  "expected": {
+    "plain": [
+      "3ee028be562ae94462f226f65796d1bcbaebf13e",
+      "6ea2c2d294966dddb2bba2b24cf795a9fe0728b2",
+      "0973a77816cc64cfe69468d677c7cc7fe8c3458a"
+    ],
+    "excluded": [
+      "3ee028be562ae94462f226f65796d1bcbaebf13e"
+    ]
+  },
+  "actual": {
+    "plain": [
+      "3ee028be562ae94462f226f65796d1bcbaebf13e",
+      "6ea2c2d294966dddb2bba2b24cf795a9fe0728b2",
+      "0973a77816cc64cfe69468d677c7cc7fe8c3458a"
+    ],
+    "excluded": [
+      "3ee028be562ae94462f226f65796d1bcbaebf13e"
+    ]
+  }
+}
