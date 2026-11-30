@@ -1,0 +1,58 @@
+{
+  "task_id": "R03-T048",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "checks": [
+    {
+      "name": "guide_test_passes_and_cleans_tempdir",
+      "input": "python3 tests/guides/test_undoing_a_commit.py",
+      "expected": "exit 0 and 0 leftover temp directories",
+      "actual_returncode": 0,
+      "actual_stdout": "test_undoing_a_commit: all assertions passed.",
+      "actual_leftover_temp_entries": 0,
+      "passed": true
+    },
+    {
+      "name": "omitting_decisive_reset_fails_and_cleans_tempdir",
+      "input": "python3 tests/guides/test_undoing_a_commit.py --omit-reset",
+      "expected": "non-zero exit and 0 leftover temp directories",
+      "actual_returncode": 1,
+      "actual_stderr_tail": "AssertionError: Expected only notes.txt staged after `git reset todo.txt`, got ['notes.txt', 'todo.txt']",
+      "actual_leftover_temp_entries": 0,
+      "passed": true
+    },
+    {
+      "name": "child_failure_propagates",
+      "input": "python3 tests/guides/test_undoing_a_commit.py (with failing git child exit 42)",
+      "expected": "non-zero exit propagating child failure",
+      "actual_returncode": 1,
+      "actual_stderr_tail": "subprocess.CalledProcessError: Command '['git', 'init', '-b', 'main']' returned non-zero exit status 42.",
+      "passed": true
+    },
+    {
+      "name": "direct_state_assertions",
+      "input": "test_undoing_a_commit.run_all(omit_reset=False)",
+      "expected": "unstage_single_file count==5 and hard_reset_two_commits HEAD==C, topic==B",
+      "actual": {
+        "unstage_single_file": {
+          "base_c_oid": "53cdf24eb16141aef3bb1dd8f06b43a7b13a1147",
+          "notes_commit_oid": "dfe4949010caba4b9d91a131208f32399840f8ac",
+          "final_commit_count": 5
+        },
+        "hard_reset_two_commits": {
+          "base_c_oid": "25f4b2a503a53254231c83f46b24210168c9f779",
+          "discarded_commits": [
+            "9d58f1f8a134b13ce71718a1c0072b70b7e2800d",
+            "bdb050a762315b486189eb5e27cf4de9ae96ad6e"
+          ],
+          "head_after_reset": "25f4b2a503a53254231c83f46b24210168c9f779",
+          "topic_oid": "4ce3aa1ebc7629e2b060009f30cd4d1cf086e2c2"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

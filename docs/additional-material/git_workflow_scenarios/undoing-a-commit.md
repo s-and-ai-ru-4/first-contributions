@@ -53,3 +53,14 @@ $ git reset --hard HEAD~2
 The ```git reset --hard HEAD~2``` moves the current branch backward by 2 commit points at the same time reverting all changes you have made and remove the 2 snapshots we have just created from project history.
 
 P.s. Never perform ```git reset --hard``` if you've already pushed your commits to a shared repository as it will cause problems to everyone on that repository.
+
+## Verifying This Guide
+
+You can run the isolated integration check for the `git reset <file>` and `git reset --hard HEAD~2` sequences in [test_undoing_a_commit.py](../../../tests/guides/test_undoing_a_commit.py) from the repository root:
+
+```bash
+python3 tests/guides/test_undoing_a_commit.py
+```
+
+The test runs inside an isolated temporary repository (leaving your working tree and global Git configuration untouched), checks return codes on every Git command, and verifies branch pointers, staging area state, and working-tree files.
+
