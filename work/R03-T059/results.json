@@ -1,0 +1,27 @@
+{
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "inputs": {
+    "commit_ids": {
+      "A": "7511f9a66af1d79c1c2daf20bffc2329f37405b9",
+      "B": "7871810f5cbd9d3175c451dfb48b43ac312a0dfd",
+      "C": "54ab612d4c25090574d9bef17db7322881dcc9af"
+    },
+    "command": "git reset --hard topic (on main)"
+  },
+  "expected": {
+    "main_ref": "7871810f5cbd9d3175c451dfb48b43ac312a0dfd",
+    "index_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+    "worktree_files": {
+      "notes.txt": "alpha\nbeta\n"
+    },
+    "orig_head": "54ab612d4c25090574d9bef17db7322881dcc9af"
+  },
+  "actual": {
+    "main_ref": "7871810f5cbd9d3175c451dfb48b43ac312a0dfd",
+    "index_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+    "worktree_files": {
+      "notes.txt": "alpha\nbeta\n"
+    },
+    "orig_head": "54ab612d4c25090574d9bef17db7322881dcc9af"
+  }
+}
