@@ -65,6 +65,31 @@ In our example, we would run the commit command as follows:
 
 Among the three methods described here, the precedence order is `command-line > repository > global`. This means that, if a variable is configured in the command-line as well as globally, the command-line value would be used for the operation.
 
+## A commit fails when the author email is missing
+
+In a temporary repository with no global or system author email, set a
+local author name and tell Git to use only the configured identity.
+With a change already staged, try to commit:
+
+```bash
+git config --local user.name "Course Student"
+git config --local user.useConfigOnly true
+git commit -m "Update todo"
+```
+
+Git exits with a nonzero status and reports a missing author identity or
+email. The staged changes are still in the index and the branch tip has
+not moved. Set the missing email for this repository and retry:
+
+```bash
+git config --local user.email "student@example.invalid"
+git commit -m "Update todo"
+git log -1 --format='%an <%ae>'
+```
+
+The log now shows `Course Student <student@example.invalid>`. In your
+own repository, use the email address you want associated with the commit.
+
 ## Beyond User Details
 
 We have dealt with only the user details till now while working with the config. However, there are several other configuration options available. Some of them are:
