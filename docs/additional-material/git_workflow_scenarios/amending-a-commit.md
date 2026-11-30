@@ -48,6 +48,32 @@ But since what we want to achieve here is to amend the previous commit, we would
 
 That way, both changes would be in one single commit.
 
+## Amend with paths that contain spaces
+
+In a temporary local repository, after editing `release notes.txt` and a
+file called `sample data/example.txt`, stage the file and directory by
+passing each as one quoted argument:
+
+```bash
+git add -- "release notes.txt" "sample data"
+git diff --cached --name-only
+git commit --amend --no-edit
+git show "HEAD:release notes.txt"
+```
+
+With no other staged changes, `git diff --cached --name-only` prints:
+
+```text
+release notes.txt
+sample data/example.txt
+```
+
+Quoting keeps spaces inside each path. In `git add`, `--` ends option
+parsing. In a command that accepts both revisions and paths, such as
+`git log HEAD -- "release notes.txt"`, `--` marks where the paths begin,
+even when a filename matches a branch name. `--no-edit` keeps the previous
+commit message and the amendment includes everything staged in the index.
+
 ## Modifying commits on remote
 
 If the commit that you like to amend has been already pushed to the remote, amending this commit will lead to your local history being diverged from the remote (since you basically create a new commit and replace the amended one). Since you want to change the commit on the remote, you need to overwrite the remotes history on your branch. To achieve that, follow the same procedure as described above, but use force push when pushing your commit to the remote.
