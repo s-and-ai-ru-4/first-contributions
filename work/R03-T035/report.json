@@ -1,0 +1,42 @@
+{
+  "task_id": "R03-T035",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "inputs": {
+    "commit_a": "9f7157b25c77767262089afa9ac696c1a6704ea6",
+    "commit_b": "7c2d522ed33f0d284d8678027c74a596bb17457a",
+    "commit_c": "3547ed8dc11438dcd9552a818bc4b65908491634",
+    "commit_d": "9a0dad37a184a6582e828085ff66c0bae8a76267",
+    "branch_topic_commit": "7c2d522ed33f0d284d8678027c74a596bb17457a",
+    "paths_with_spaces": [
+      "release notes.txt",
+      "sample data/data file.csv"
+    ]
+  },
+  "assertions": [
+    {
+      "name": "protected_delete_fails_on_unmerged",
+      "description": "git branch -d topic returns non-zero when branch is unmerged",
+      "expected_returncode": "non-zero",
+      "actual_returncode": 1,
+      "passed": true
+    },
+    {
+      "name": "force_delete_removes_ref",
+      "description": "git branch -D topic removes refs/heads/topic successfully",
+      "expected": "ref not found (returncode != 0)",
+      "actual": "returncode 128",
+      "passed": true
+    },
+    {
+      "name": "paths_with_spaces_preserved",
+      "description": "'release notes.txt' and 'sample data/' remain intact in working tree and index",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
