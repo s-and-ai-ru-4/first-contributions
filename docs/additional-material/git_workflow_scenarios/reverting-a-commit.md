@@ -39,3 +39,72 @@ or you can also decide to customize the message to your liking.
 *   Run ```git push origin <branch-name>``` to push the reverted changes to Github.
 
 And that is it, the change would be undone. In this case,  my repository would be reverted to how it looked like in ```c1b9fc1```
+
+---
+
+## Recovering from an Accidental Revert (Recovery Guide)
+
+What happens if you accidentally run `git revert` on the wrong commit, or later realize that you actually need the reverted changes back?
+
+Because Git never destroys committed history during a revert, the operation is completely reversible. Here are the standard documented recovery mechanisms:
+
+### 1. Identifying the Recovery Point
+
+First, inspect your commit history to find the SHA of the revert commit:
+```bash
+git log --oneline -5
+```
+Or view the reference log to see your recent operations:
+```bash
+git reflog
+```
+
+### 2. Restoring the Original State
+
+Depending on whether your accidental revert has already been pushed to a remote repository, choose one of the following approaches:
+
+#### Method A: Reverting the Revert (Best Practice for Pushed Commits)
+If you already pushed the revert commit to your remote branch (such as GitHub), do not rewrite history. Instead, revert the revert commit itself:
+```bash
+# Revert the revert commit to reinstate the original changes
+git revert <revert-commit-hash>
+```
+Git will create a new commit that restores the exact file tree and contents of your original changes without breaking the branch history for collaborators.
+
+#### Method B: Resetting the Revert (For Local / Unpushed Commits Only)
+If you have **not** pushed the revert commit to a remote repository yet, you can cleanly undo the revert commit:
+```bash
+# Undo the latest revert commit and restore the previous state
+git reset --hard HEAD~1
+```
+Alternatively, you can restore to Git's pre-operation marker:
+```bash
+git reset --hard ORIG_HEAD
+```
+
+### 3. Verification
+
+After performing the recovery, verify that your files and branch tree are restored:
+```bash
+# Check the latest commit in your log
+git log -1
+
+# Verify working tree cleanliness
+git status
+
+# Check the file contents to confirm your code is restored
+cat <filename>
+```
+
+### What Cannot Be Recovered by this Method
+
+* **Uncommitted working tree changes:** If you use destructive reset commands (`git reset --hard`) while you have untracked or uncommitted modifications in your working tree, those uncommitted edits cannot be recovered through `reflog` or `git revert`. Always stash (`git stash`) or commit any ongoing work before running reset operations.
+* **Expired reflog entries:** Commits unreachable by any branch that exceed the reflog expiration window (default 30–90 days) and are pruned by `git gc` cannot be recovered.
+
+### Automated Verification
+
+An automated test script verifying this recovery procedure in a temporary Git repository is available at:
+```bash
+python3 work/R03-T023/check.py
+```
+

@@ -1,0 +1,51 @@
+{
+  "task_id": "R03-T023",
+  "student": {
+    "name": "Mantramurthy Kowshik",
+    "enrollment": "2601010428",
+    "section": "A",
+    "lab": "Lab 1"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "inputs": {
+    "commit_a_hash": "da60624d2a558f41c4f65d66acbeaf8c28078a0b",
+    "commit_b_hash": "8ec836381c4a6cb012c2b2c2d50bf4fa09c5af28",
+    "commit_c_hash": "d7cb5b46b90c227f5af99cda205a3c2cb5968f6f",
+    "tree_c_hash": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "revert_commit_hash": "aa7fb1df2b91b706c6c9c039c68b103d906f1869",
+    "revert_tree_hash": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+    "recovered_commit_hash": "373290e50f8077d5337d530a068c7cd58c53cb1a",
+    "recovered_tree_hash": "70d571a7a75867c09d38254b1252d5e2402adaa6"
+  },
+  "assertions": [
+    {
+      "fact": "Recovered tree hash matches pre-mistake Commit C tree hash",
+      "passed": true,
+      "details": "Expected tree: 70d571a7a75867c09d38254b1252d5e2402adaa6, Recovered tree: 70d571a7a75867c09d38254b1252d5e2402adaa6"
+    },
+    {
+      "fact": "Restored file contents match expected strings exactly",
+      "passed": true,
+      "details": "notes.txt: 'alpha\\nbeta\\n', todo.txt: 'one\\n'"
+    },
+    {
+      "fact": "Topic branch pointer remained untouched at Commit B",
+      "passed": true,
+      "details": "Expected: 8ec836381c4a6cb012c2b2c2d50bf4fa09c5af28, Actual: 8ec836381c4a6cb012c2b2c2d50bf4fa09c5af28"
+    },
+    {
+      "fact": "Working tree and index are clean with zero unstaged changes",
+      "passed": true,
+      "details": "Status output length: 0"
+    },
+    {
+      "fact": "Local unpushed revert can alternatively be reset directly to commit C",
+      "passed": true,
+      "details": "Reset commit: d7cb5b46b90c227f5af99cda205a3c2cb5968f6f, Target: d7cb5b46b90c227f5af99cda205a3c2cb5968f6f"
+    }
+  ],
+  "overall_status": "PASSED"
+}
