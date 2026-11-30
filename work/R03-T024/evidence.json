@@ -1,0 +1,54 @@
+{
+  "task_id": "R03-T024",
+  "student": {
+    "name": "Mantramurthy Kowshik",
+    "enrollment": "2601010428",
+    "section": "A",
+    "lab": "Lab 1"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "inputs": {
+    "commit_a_hash": "1dcaf9a7a0008f82e5024df50b529e39ef22b147",
+    "commit_b_hash": "e692eb810b95f4e66e1c1c229daa3684fd918452",
+    "commit_c_hash": "ca1170d3cc85fd212c2912c4a575b7b262538007",
+    "active_branch_before": "topic",
+    "del_on_topic_returncode": 1,
+    "active_branch_after_checkout": "main",
+    "remaining_local_branches": [
+      "main"
+    ],
+    "main_ref_hash": "ca1170d3cc85fd212c2912c4a575b7b262538007",
+    "remote_main_ref_hash": "ca1170d3cc85fd212c2912c4a575b7b262538007"
+  },
+  "assertions": [
+    {
+      "fact": "Attempting git branch -d topic while checked out on topic fails with non-zero exit",
+      "passed": true,
+      "details": "Exit code: 1, Stderr: error: cannot delete branch 'topic' used by worktree at '/private/var/folders/_p/l76d9rd50cj17v03tddtbtxc0000gn/T/tmpg9opfz6x/local'"
+    },
+    {
+      "fact": "Intended local ref refs/heads/topic was successfully deleted",
+      "passed": true,
+      "details": "Remaining local branches: ['main']"
+    },
+    {
+      "fact": "Unrelated local ref refs/heads/main remained fixed at Commit C",
+      "passed": true,
+      "details": "Expected: ca1170d3cc85fd212c2912c4a575b7b262538007, Actual: ca1170d3cc85fd212c2912c4a575b7b262538007"
+    },
+    {
+      "fact": "Remote tracking ref origin/main remained fixed and unaffected",
+      "passed": true,
+      "details": "Expected: ca1170d3cc85fd212c2912c4a575b7b262538007, Actual: ca1170d3cc85fd212c2912c4a575b7b262538007"
+    },
+    {
+      "fact": "Remote branch topic was independently removed only upon explicit remote deletion",
+      "passed": true,
+      "details": "Pre-deletion remote topic was at e692eb810b95f4e66e1c1c229daa3684fd918452, Remaining remotes: origin/main"
+    }
+  ],
+  "overall_status": "PASSED"
+}

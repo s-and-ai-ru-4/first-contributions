@@ -1,0 +1,21 @@
+=== Test Results for Task R03-T024 ===
+Student: Mantramurthy Kowshik (2601010428)
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
+Commit A: 1dcaf9a7a0008f82e5024df50b529e39ef22b147
+Commit B (topic created here): e692eb810b95f4e66e1c1c229daa3684fd918452
+Commit C (main):               ca1170d3cc85fd212c2912c4a575b7b262538007
+
+Assertions:
+  [PASS] #1: Attempting git branch -d topic while checked out on topic fails with non-zero exit
+         Details: Exit code: 1, Stderr: error: cannot delete branch 'topic' used by worktree at '/private/var/folders/_p/l76d9rd50cj17v03tddtbtxc0000gn/T/tmpg9opfz6x/local'
+  [PASS] #2: Intended local ref refs/heads/topic was successfully deleted
+         Details: Remaining local branches: ['main']
+  [PASS] #3: Unrelated local ref refs/heads/main remained fixed at Commit C
+         Details: Expected: ca1170d3cc85fd212c2912c4a575b7b262538007, Actual: ca1170d3cc85fd212c2912c4a575b7b262538007
+  [PASS] #4: Remote tracking ref origin/main remained fixed and unaffected
+         Details: Expected: ca1170d3cc85fd212c2912c4a575b7b262538007, Actual: ca1170d3cc85fd212c2912c4a575b7b262538007
+  [PASS] #5: Remote branch topic was independently removed only upon explicit remote deletion
+         Details: Pre-deletion remote topic was at e692eb810b95f4e66e1c1c229daa3684fd918452, Remaining remotes: origin/main
+
+OVERALL: PASSED
