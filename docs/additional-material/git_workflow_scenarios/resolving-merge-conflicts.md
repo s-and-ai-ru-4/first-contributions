@@ -55,6 +55,34 @@ git add <filename>
 
 **Repeat this for each conflicted file.**
 
+### Handling Paths with Spaces and Ambiguity
+
+When conflicted files or directories contain whitespace (for example, `release notes.txt` or directories like `sample data/`), omitting quotes causes the shell to split the path into multiple arguments:
+
+```bash
+# ❌ INCORRECT: Shell splits into 'release' and 'notes.txt'
+git add release notes.txt
+# Output / Error:
+# fatal: pathspec 'release' did not match any files
+```
+
+To correctly stage files with spaces:
+```bash
+#  CORRECT: Quote the path
+git add "release notes.txt"
+git add "sample data/sample report.txt"
+```
+
+#### Disambiguating Filenames from Revisions with `--`
+
+If a branch, tag, or commit reference shares the same name as a file (e.g. a branch named `release notes.txt`), Git may misinterpret the argument or report a revision-versus-path ambiguity. To prevent this, use `--` to explicitly indicate that following arguments are file paths:
+
+```bash
+# Disambiguate paths from branch or revision names
+git add -- "release notes.txt"
+git add -- "sample data/sample report.txt"
+```
+
 5. **Commit the Merge**
    After staging all resolved files:
 

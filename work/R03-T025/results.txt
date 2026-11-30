@@ -1,0 +1,22 @@
+=== Test Results for Task R03-T025 ===
+Student: Mantramurthy Kowshik (2601010428)
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
+Commit A: 52958a1e29895f9446d8cec54eac25423f94551d
+Commit B: 61e5f430f306dcd9db20d6a8bc6380107cc57c86
+Commit C: 1580b990ba337205c94515c905a1e3d20df25a9a
+Merge Commit: 6fed805b21e8b19769ac9646aa8c65f74f9959dc
+
+Assertions:
+  [PASS] #1: Merge produced expected conflict in paths with spaces ('release notes.txt' and 'sample data')
+         Details: Merge exit code: 1, conflict output detected
+  [PASS] #2: Unquoted path invocation splits arguments and fails with pathspec error
+         Details: Exit code: 128, Stderr: fatal: pathspec 'release' did not match any files
+  [PASS] #3: Quoted paths with '--' successfully stage the resolved conflicted files
+         Details: git add -- 'release notes.txt' 'sample data/sample report.txt' completed with exit code 0
+  [PASS] #4: Merge commit created with two parents and message 'Resolved merge conflicts'
+         Details: Parents: ['661f8b3196105d4aa2ce51628752dd52cecd0fb0', 'a9c9621c86c9bdacc7300c7014e05582f6c0c5d3'], Expected: [661f8b3196105d4aa2ce51628752dd52cecd0fb0, a9c9621c86c9bdacc7300c7014e05582f6c0c5d3]
+  [PASS] #5: Working tree is completely clean and preserved resolved file contents
+         Details: Status clean: True, Notes verified, Sample data verified
+
+OVERALL: PASSED

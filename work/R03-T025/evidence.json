@@ -1,0 +1,50 @@
+{
+  "task_id": "R03-T025",
+  "student": {
+    "name": "Mantramurthy Kowshik",
+    "enrollment": "2601010428",
+    "section": "A",
+    "lab": "Lab 1"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "inputs": {
+    "commit_a_hash": "52958a1e29895f9446d8cec54eac25423f94551d",
+    "commit_b_hash": "61e5f430f306dcd9db20d6a8bc6380107cc57c86",
+    "commit_c_hash": "1580b990ba337205c94515c905a1e3d20df25a9a",
+    "commit_main_pre_merge": "661f8b3196105d4aa2ce51628752dd52cecd0fb0",
+    "commit_topic_pre_merge": "a9c9621c86c9bdacc7300c7014e05582f6c0c5d3",
+    "merge_commit_hash": "6fed805b21e8b19769ac9646aa8c65f74f9959dc",
+    "unquoted_error": "fatal: pathspec 'release' did not match any files"
+  },
+  "assertions": [
+    {
+      "fact": "Merge produced expected conflict in paths with spaces ('release notes.txt' and 'sample data')",
+      "passed": true,
+      "details": "Merge exit code: 1, conflict output detected"
+    },
+    {
+      "fact": "Unquoted path invocation splits arguments and fails with pathspec error",
+      "passed": true,
+      "details": "Exit code: 128, Stderr: fatal: pathspec 'release' did not match any files"
+    },
+    {
+      "fact": "Quoted paths with '--' successfully stage the resolved conflicted files",
+      "passed": true,
+      "details": "git add -- 'release notes.txt' 'sample data/sample report.txt' completed with exit code 0"
+    },
+    {
+      "fact": "Merge commit created with two parents and message 'Resolved merge conflicts'",
+      "passed": true,
+      "details": "Parents: ['661f8b3196105d4aa2ce51628752dd52cecd0fb0', 'a9c9621c86c9bdacc7300c7014e05582f6c0c5d3'], Expected: [661f8b3196105d4aa2ce51628752dd52cecd0fb0, a9c9621c86c9bdacc7300c7014e05582f6c0c5d3]"
+    },
+    {
+      "fact": "Working tree is completely clean and preserved resolved file contents",
+      "passed": true,
+      "details": "Status clean: True, Notes verified, Sample data verified"
+    }
+  ],
+  "overall_status": "PASSED"
+}
