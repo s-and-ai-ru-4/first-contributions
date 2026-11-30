@@ -1,0 +1,38 @@
+{
+  "task_id": "R03-T037",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "inputs": {
+    "commit_a": "7bb0458d0ee1041da33b43a09ad06474f6d0385d",
+    "commit_b": "de9abc13fc274eeee93c8c05e9318e74a9147b2d",
+    "commit_c": "1a9f84aaf872862152f1c9715073e14b60989321",
+    "initial_upstream_url": "file:///var/folders/v7/ygjsnpjx5330g5h228nv0glh0000gn/T/r03_t037_bare_40b178e4"
+  },
+  "assertions": [
+    {
+      "name": "duplicate_remote_fails",
+      "description": "Executing 'git remote add upstream' when upstream exists exits non-zero",
+      "expected_returncode": "non-zero",
+      "actual_returncode": 3,
+      "stderr_diagnostic": "error: remote upstream already exists.",
+      "passed": true
+    },
+    {
+      "name": "correction_succeeds",
+      "description": "'git remote set-url upstream <url>' updates remote successfully",
+      "expected_url": "https://github.com/firstcontributions/first-contributions.git",
+      "actual_url": "https://github.com/firstcontributions/first-contributions.git",
+      "passed": true
+    },
+    {
+      "name": "refs_unaffected",
+      "description": "refs/heads/main and refs/heads/topic remained intact through failure and repair",
+      "main_ref": "1a9f84aaf872862152f1c9715073e14b60989321",
+      "topic_ref": "de9abc13fc274eeee93c8c05e9318e74a9147b2d",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -43,3 +43,32 @@ git pull upstream main
 ```
 
 So by now or at this point, all your repositories are up-to-date. Well done! You should do this, every time your GitHub repo tells you that you are a few commits behind.
+
+## Troubleshooting Common Sync Failures
+
+### 1. Error: `remote upstream already exists`
+
+- **Triggering State:** The `upstream` remote name was already registered in `.git/config` during a previous sync or initial clone.
+- **Error Category:** Duplicate remote configuration (exit code `128`).
+- **Failure:**
+  ```sh
+  $ git remote add upstream https://github.com/firstcontributions/first-contributions.git
+  error: remote upstream already exists.
+  ```
+- **Smallest Correction:**
+  Check existing remotes with `git remote -v`. If the URL needs to be changed, update it using `set-url` rather than `add`:
+  ```sh
+  git remote set-url upstream https://github.com/firstcontributions/first-contributions.git
+  ```
+  If already configured correctly, proceed directly to `git fetch upstream`.
+
+### 2. Error: Conflicting uncommitted changes on branch switch
+
+- **Triggering State:** Attempting `git checkout main` while uncommitted edits in working directory conflict with target branch files.
+- **Error Category:** Checkout collision prevented by Git worktree protection.
+- **Smallest Correction:**
+  Shelve unfinished edits with `git stash` before switching:
+  ```sh
+  git stash
+  git checkout main
+  ```
