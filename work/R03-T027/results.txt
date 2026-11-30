@@ -1,0 +1,29 @@
+=== Test Results for Task R03-T027 ===
+Student: Mantramurthy Kowshik (2601010428)
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
+Commit A: 4f02a4ef3eef81050a9e8af35eb8c27dfc1e62eb
+Commit B: c353a1d0c79e401ce1dfc54190bd3d6071895daf
+Commit C: 501eb6add38dad1e6e9d99a8e12d47c4834822a4
+Failed Command Exit: 1
+Repaired Command Exit: 0
+
+Assertions:
+  [PASS] #1: Violated precondition causes git rm --cached to fail with non-zero exit code
+         Details: Exit code: 1, Stderr: error: the following file has staged content different from both the
+file and the HEAD:
+    notes.txt
+(use -f to force removal)
+  [PASS] #2: Failure diagnostic identifies staged content conflict requiring force flag
+         Details: Error category matched: error: the following file has staged content different from both the
+file and the HEAD:
+    notes.txt
+(use -f to force removal)
+  [PASS] #3: Smallest correction (git rm --cached -f) succeeds cleanly with exit code 0
+         Details: Repaired command exit code: 0
+  [PASS] #4: Target file is removed from index while retained on filesystem with intact content
+         Details: notes.txt in ls-files: False, on disk: True, content matches worktree
+  [PASS] #5: Unrelated file todo.txt remains tracked and topic branch ref stays fixed at Commit B
+         Details: todo.txt tracked: True, topic branch: c353a1d0c79e401ce1dfc54190bd3d6071895daf
+
+OVERALL: PASSED
