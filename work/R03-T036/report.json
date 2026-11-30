@@ -1,0 +1,44 @@
+{
+  "task_id": "R03-T036",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "inputs": {
+    "fixture_stash": {
+      "a": "88e6243ad968445611de4abbe3ba65c971ee5802",
+      "b": "685a5bb81bf0ed976cb8ab19a99d8e6f516beb9b",
+      "c": "4a8f85937a6b5158244ab41a74e00f3a62cf6edc"
+    },
+    "fixture_commit": {
+      "a": "88e6243ad968445611de4abbe3ba65c971ee5802",
+      "b": "685a5bb81bf0ed976cb8ab19a99d8e6f516beb9b",
+      "c": "4a8f85937a6b5158244ab41a74e00f3a62cf6edc"
+    }
+  },
+  "assertions": [
+    {
+      "name": "stash_branch_ref_unchanged",
+      "description": "git stash leaves branch ref unchanged and working tree clean",
+      "expected_head": "685a5bb81bf0ed976cb8ab19a99d8e6f516beb9b",
+      "actual_head": "685a5bb81bf0ed976cb8ab19a99d8e6f516beb9b",
+      "clean_status": true,
+      "passed": true
+    },
+    {
+      "name": "stash_ref_created",
+      "description": "refs/stash exists and points to stashed commit object",
+      "stash_ref_sha": "3b714a4688932209e085c6b749e70fb7b9d5749e",
+      "passed": true
+    },
+    {
+      "name": "commit_workflow_advances_ref",
+      "description": "Temporary commit advances branch ref and leaves refs/stash untouched",
+      "initial_head": "685a5bb81bf0ed976cb8ab19a99d8e6f516beb9b",
+      "advanced_head": "a53a7e59cb87f0e1014ec96f2201680353e36b4f",
+      "no_stash_ref": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
