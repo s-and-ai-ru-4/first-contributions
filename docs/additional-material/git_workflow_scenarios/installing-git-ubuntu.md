@@ -71,6 +71,43 @@ user.email=youremail@domain.com
 
 ...
 
+## What checking the version and setting your identity change
+
+`git --version` prints the installed version. Setting `user.name` and
+`user.email` with `git config --global` writes to your user configuration
+for future commits. Neither command rewrites an existing repository.
+
+```mermaid
+flowchart LR
+    Before["User config has no identity"] -->|Set name and email| After["User config has an identity"]
+    RepoBefore["Repository before setup"] -->|Same Git state| RepoAfter["Repository after setup"]
+```
+
+For example, in a temporary repository on `topic` with one staged and one
+unstaged edit to `notes.txt`:
+
+| State | Before setup | After setup |
+| --- | --- | --- |
+| `HEAD` and branch refs | `HEAD → topic → B`, `main → C` | Same refs and commit IDs |
+| Commit ancestry | `C → B → A` | Same parent IDs |
+| Index | Staged version of `notes.txt` | Same staged version and tree ID |
+| Working tree | An extra unstaged edit in `notes.txt` | Same contents and `MM notes.txt` |
+
+Run the following commands before and after setup to verify that the
+repository output stays the same:
+
+```bash
+git symbolic-ref HEAD
+git rev-parse refs/heads/main refs/heads/topic
+git rev-list --parents --all
+git write-tree
+git show :notes.txt
+git status --short
+```
+
+Compare the actual `notes.txt` contents too. `git show :notes.txt` reads
+the staged version, while your editor shows the working-tree version.
+
 # Persist Git Credentials
 
 By default, Git will keep asking you for your details everytime you want to push to a remote repo.
