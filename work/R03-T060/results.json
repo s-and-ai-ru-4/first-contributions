@@ -1,0 +1,72 @@
+{
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "inputs": {
+    "commands": [
+      "git --version",
+      "git config --global user.name \"Course Student\"",
+      "git config --global user.email \"student@example.invalid\"",
+      "git config --global --list"
+    ],
+    "commit_ids": {
+      "A": "23b66f9163fc42bc55b85ea728366fd5bad88717",
+      "B": "52433f5aa344ab780befe31458c1e061eb3c7711",
+      "C": "c7210ba39a93d46868f7101190c84274825ca08c"
+    },
+    "isolation": "GIT_CONFIG_GLOBAL and HOME point into a temporary directory"
+  },
+  "expected": {
+    "global_listing": [
+      "user.name=Course Student",
+      "user.email=student@example.invalid"
+    ],
+    "head_branch": "main",
+    "refs": [
+      "refs/heads/main c7210ba39a93d46868f7101190c84274825ca08c",
+      "refs/heads/topic 52433f5aa344ab780befe31458c1e061eb3c7711"
+    ],
+    "log_main": [
+      "c7210ba39a93d46868f7101190c84274825ca08c",
+      "52433f5aa344ab780befe31458c1e061eb3c7711",
+      "23b66f9163fc42bc55b85ea728366fd5bad88717"
+    ],
+    "authors": [
+      "Course Student <student@example.invalid> | Course Student <student@example.invalid>"
+    ],
+    "files": {
+      "notes.txt": "alpha\nbeta\n",
+      "todo.txt": "one\n"
+    },
+    "status": ""
+  },
+  "actual": {
+    "global_listing": [
+      "user.name=Course Student",
+      "user.email=student@example.invalid"
+    ],
+    "head_branch": "main",
+    "refs": [
+      "refs/heads/main c7210ba39a93d46868f7101190c84274825ca08c",
+      "refs/heads/topic 52433f5aa344ab780befe31458c1e061eb3c7711"
+    ],
+    "log_main": [
+      "c7210ba39a93d46868f7101190c84274825ca08c",
+      "52433f5aa344ab780befe31458c1e061eb3c7711",
+      "23b66f9163fc42bc55b85ea728366fd5bad88717"
+    ],
+    "authors": [
+      "Course Student <student@example.invalid> | Course Student <student@example.invalid>"
+    ],
+    "files": {
+      "notes.txt": "alpha\nbeta\n",
+      "todo.txt": "one\n"
+    },
+    "status": ""
+  },
+  "index": [
+    "100644 fbbee861521bd5355538b096fa3998541cd33909 0\tnotes.txt",
+    "100644 5626abf0f72e58d7a153368ba57db4c673c0e171 0\ttodo.txt"
+  ],
+  "tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+  "two_runs_identical": true,
+  "real_global_config_untouched": true
+}
