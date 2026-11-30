@@ -1,0 +1,60 @@
+{
+  "task_id": "R03-T045",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "setup": {
+    "branch_main": "main",
+    "branch_topic_base": "98c8905e0ee38bcf8bdb790e3091e5fbcfa5974e",
+    "commit_a_oid": "bab9fdf0370a1f14b08f920aace8f8d8dd4f1bdb",
+    "commit_b_oid": "98c8905e0ee38bcf8bdb790e3091e5fbcfa5974e",
+    "commit_c_oid": "9b4bbf93b6a7d4f03c79a69c82fc709a666c8b40",
+    "author": "Course Student <student@example.invalid>"
+  },
+  "checks": [
+    {
+      "name": "unquoted_git_add_fails",
+      "input": "git add release notes.txt",
+      "expected": "non-zero exit with pathspec error for 'release'",
+      "actual_returncode": 128,
+      "actual_stderr": "fatal: pathspec 'release' did not match any files",
+      "passed": true
+    },
+    {
+      "name": "rebase_preserves_spaced_paths",
+      "input": "git add \"release notes.txt\" \"sample data/summary.txt\" && git commit && git rebase main",
+      "expected": "topic rebased onto C with spaced paths intact in tree",
+      "actual_oid_before": "4f87af2d51a3715a18f4962ac456d091b06189ac",
+      "actual_oid_after": "b26a37f9507271cb555d4fbd91a3441b7eb1cb32",
+      "actual_main_c_oid": "9b4bbf93b6a7d4f03c79a69c82fc709a666c8b40",
+      "actual_tree_files": [
+        "notes.txt",
+        "release notes.txt",
+        "sample data/summary.txt",
+        "todo.txt"
+      ],
+      "actual_stdout": "",
+      "passed": true
+    },
+    {
+      "name": "checkout_spaced_path_quoting",
+      "input": "git checkout -- \"release notes.txt\"",
+      "expected": "unquoted fails; quoted restores 'v1.0 initial notes\\n'",
+      "actual_unquoted_rc": 1,
+      "actual_unquoted_stderr": "error: pathspec 'release' did not match any file(s) known to git",
+      "actual_restored_content": "v1.0 initial notes\n",
+      "passed": true
+    },
+    {
+      "name": "checkout_filename_vs_revision_ambiguity",
+      "input": "git checkout topic vs git checkout -- topic",
+      "expected": "without -- keeps dirty file (resolves branch); with -- restores file",
+      "actual_without_dashdash_stdout": "M\ttopic",
+      "actual_without_dashdash_stderr": "Already on 'topic'",
+      "actual_with_dashdash_content": "committed topic file\n",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

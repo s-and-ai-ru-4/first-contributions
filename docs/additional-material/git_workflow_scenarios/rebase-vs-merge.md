@@ -88,3 +88,54 @@ git config --global pull.rebase true
 
 **NOTE: Setting the global option ensures your local branches stay clean and linear without unnecessary merge commits.**
 
+## Handling Paths with Spaces and Ambiguous Names
+
+When your feature branch includes files or directories with spaces—such as `"release notes.txt"` or a `"sample data"` directory—always quote paths so the shell passes each path as a single argument to Git:
+
+```bash
+# Switch to your feature branch
+git switch feature_branch
+
+# Unquoted paths split on spaces and fail:
+git add release notes.txt
+# fatal: pathspec 'release' did not match any files
+
+# Quote paths to preserve spaces:
+git add "release notes.txt" "sample data/summary.txt"
+git commit -m "Add release notes and sample data"
+
+# Rebase onto main; quoted/spaced paths in commits replay intact
+git rebase main
+```
+
+### Using `--` with `git checkout` (Filename vs. Revision Ambiguity)
+
+Unlike `git switch` (which only accepts branch names), `git checkout` accepts both branch/commit names and file paths. Use `--` before file paths to separate revisions from pathspecs, and quote any path with spaces:
+
+```bash
+# Unquoted checkout splits on spaces:
+git checkout -- release notes.txt
+# error: pathspec 'release' did not match any file(s) known to git
+
+# Quoted with -- acts on the intended file:
+git checkout -- "release notes.txt"
+
+# Checkout a directory with spaces from another branch without switching branches:
+git checkout main -- "sample data"
+```
+
+If a tracked file happens to share a name with a branch (for example, both a branch and a file named `topic`), omitting `--` causes `git checkout` to resolve the name as a **branch/revision** rather than the file:
+
+```bash
+# Resolves as the branch 'topic', leaving local edits in the file 'topic' untouched:
+git checkout topic
+# M       topic
+# Already on 'topic'
+
+# Forces Git to treat 'topic' as a file path and restore it:
+git checkout -- topic
+```
+
+> Using `git switch <branch>` for branches and `git restore <path>` (or `git checkout -- "<path>"`) for files avoids this ambiguity altogether.
+
+
