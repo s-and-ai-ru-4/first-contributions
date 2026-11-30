@@ -1,0 +1,63 @@
+{
+  "task_id": "R03-T026",
+  "student": {
+    "name": "Mantramurthy Kowshik",
+    "enrollment": "2601010428",
+    "section": "A",
+    "lab": "Lab 1"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "inputs": {
+    "commit_a_hash": "8efd600085d7a61d53ab13de12e6fd15c8718fe2",
+    "commit_b_hash": "0e3d34161403af74a22fd7d1ce067585c5f55e1f",
+    "commit_c_hash": "be6affe1e32ae7f90e9073b8b3c9cb70a1b236e4",
+    "workflow_1": {
+      "commands": [
+        "git branch develop",
+        "git push -u origin develop"
+      ],
+      "active_head": "main",
+      "upstream": "origin/develop",
+      "config_remote": "origin"
+    },
+    "workflow_2": {
+      "commands": [
+        "git checkout -b develop",
+        "git push origin develop"
+      ],
+      "active_head": "develop",
+      "has_upstream": false
+    }
+  },
+  "assertions": [
+    {
+      "fact": "Both workflows start from equivalent fixtures with matching commit hashes",
+      "passed": true,
+      "details": "Commit C hash: be6affe1e32ae7f90e9073b8b3c9cb70a1b236e4"
+    },
+    {
+      "fact": "Observable difference in working tree HEAD: git branch leaves HEAD on main, git checkout -b switches HEAD to develop",
+      "passed": true,
+      "details": "Workflow 1 HEAD: main, Workflow 2 HEAD: develop"
+    },
+    {
+      "fact": "Observable difference in upstream tracking: git push -u sets branch.develop.remote, git push without -u does not",
+      "passed": true,
+      "details": "Workflow 1 upstream: origin/develop, Workflow 2 upstream exit code: 128"
+    },
+    {
+      "fact": "Both workflows successfully created refs/heads/develop pointing to Commit C",
+      "passed": true,
+      "details": "Workflow 1 develop: be6affe1e32ae7f90e9073b8b3c9cb70a1b236e4, Workflow 2 develop: be6affe1e32ae7f90e9073b8b3c9cb70a1b236e4"
+    },
+    {
+      "fact": "Topic branch remained untouched at Commit B in both workflows",
+      "passed": true,
+      "details": "Topic commit: 0e3d34161403af74a22fd7d1ce067585c5f55e1f"
+    }
+  ],
+  "overall_status": "PASSED"
+}

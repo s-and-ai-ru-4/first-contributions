@@ -1,0 +1,23 @@
+=== Test Results for Task R03-T026 ===
+Student: Mantramurthy Kowshik (2601010428)
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
+Commit A: 8efd600085d7a61d53ab13de12e6fd15c8718fe2
+Commit B: 0e3d34161403af74a22fd7d1ce067585c5f55e1f
+Commit C: be6affe1e32ae7f90e9073b8b3c9cb70a1b236e4
+Workflow 1 HEAD: main (upstream: origin/develop)
+Workflow 2 HEAD: develop (has upstream: False)
+
+Assertions:
+  [PASS] #1: Both workflows start from equivalent fixtures with matching commit hashes
+         Details: Commit C hash: be6affe1e32ae7f90e9073b8b3c9cb70a1b236e4
+  [PASS] #2: Observable difference in working tree HEAD: git branch leaves HEAD on main, git checkout -b switches HEAD to develop
+         Details: Workflow 1 HEAD: main, Workflow 2 HEAD: develop
+  [PASS] #3: Observable difference in upstream tracking: git push -u sets branch.develop.remote, git push without -u does not
+         Details: Workflow 1 upstream: origin/develop, Workflow 2 upstream exit code: 128
+  [PASS] #4: Both workflows successfully created refs/heads/develop pointing to Commit C
+         Details: Workflow 1 develop: be6affe1e32ae7f90e9073b8b3c9cb70a1b236e4, Workflow 2 develop: be6affe1e32ae7f90e9073b8b3c9cb70a1b236e4
+  [PASS] #5: Topic branch remained untouched at Commit B in both workflows
+         Details: Topic commit: 0e3d34161403af74a22fd7d1ce067585c5f55e1f
+
+OVERALL: PASSED

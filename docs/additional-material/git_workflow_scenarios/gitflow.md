@@ -19,6 +19,31 @@ The Gitflow workflow defines a strict branching model designed around the projec
     ```
     git flow init
     ```
+
+  - **Comparison: Approaches to Initializing and Publishing the Develop Branch**:
+
+| Approach | Command Sequence | Preconditions | Resulting Working Tree / HEAD | Resulting Upstream Tracking |
+|---|---|---|---|---|
+| **Guide Standard (`git branch`)** | `git branch develop`<br>`git push -u origin develop` | Existing repository, on default `main` branch | `HEAD` remains on `main`; new `refs/heads/develop` ref created pointing to current commit | Upstream tracking configured (`develop -> origin/develop`), saved in `.git/config` |
+| **Combined Switch (`git checkout -b`)** | `git checkout -b develop`<br>`git push origin develop` | Existing repository, on default `main` branch | `HEAD` and working directory switch to `develop` | Branch pushed to remote, but **no** upstream tracking configured in `.git/config` |
+
+#### Reproducible Example:
+```bash
+# Method A (Guide): Create branch and configure remote tracking
+git branch develop
+git push -u origin develop
+# Result: HEAD is still on main; git rev-parse --abbrev-ref develop@{upstream} yields origin/develop
+
+# Method B: Switch immediately and push without upstream tracking flag
+git checkout -b develop
+git push origin develop
+# Result: HEAD is on develop; upstream tracking is not configured unless -u is explicitly passed
+```
+
+Automated verification of both workflows is verified via:
+```bash
+python3 work/R03-T026/check.py
+```
 2. **Feature Branch**: Each new feature should reside in its branch, which can be pushed to the central repository for backup/collaboration. Feature branches use the latest develop as their parent branch. When a feature is complete, it gets merged back into develop. Features should never interact directly with the master branch.
   - **Creating a Feature Branch**: <br />
     Without git-flow extensions:
