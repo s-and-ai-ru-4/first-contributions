@@ -39,3 +39,37 @@ or you can also decide to customize the message to your liking.
 *   Run ```git push origin <branch-name>``` to push the reverted changes to Github.
 
 And that is it, the change would be undone. In this case,  my repository would be reverted to how it looked like in ```c1b9fc1```
+
+## Worked Exercise: Predict, Execute, and Explain `git revert`
+
+Suppose your repository has `main` pushed to `origin` with three commits—`A` (creates `notes.txt` with `alpha`), `B` (appends `beta` to `notes.txt`), and `C` (adds `todo.txt` with `one`)—and a `topic` branch pointing at `B`. You want to undo `B` on `main` without losing `C` or rewriting shared history.
+
+### 1. Predict the Resulting State
+
+Before running `git revert <SHA-of-B>`:
+
+- **Refs (`HEAD`, `main`, `topic`, `origin/main`)**: `HEAD` and `main` will move forward to a new 4th commit `R` whose parent is `C` and whose default subject starts with `Revert`. Commits `A`, `B`, and `C` stay in `main`'s history, `topic` stays at `B`, and `origin/main` stays at `C` until you push.
+- **Index (staging area)**: Clean (`git diff --cached` is empty), because `git revert` automatically commits the inverse diff as `R`.
+- **Working tree**: `notes.txt` will return to `alpha` (matching commit `A`), while `todo.txt` from commit `C` stays `one` untouched.
+
+### 2. Execute the Revert
+
+```bash
+# Find the 7-character SHA of commit B
+git log --oneline
+
+# Create the revert commit using the default "Revert ..." message
+git revert --no-edit <SHA-of-B>
+
+# Push the new commit cleanly (no force-push needed)
+git push origin main
+```
+
+### 3. Verify and Explain the Result
+
+Inspect the updated objects and state with `git log --oneline`, `git status --short`, and `git show --stat HEAD`:
+
+- **Changed commit and ref**: `refs/heads/main` (and `HEAD`) now points to the newly created revert commit `R` (parent `C`), whose message starts with `Revert`. After `git push origin main`, `refs/remotes/origin/main` advances cleanly to `R`.
+- **Changed file object vs. preserved objects**: In commit `R`'s tree, the blob for `notes.txt` is restored to match commit `A`'s content (`alpha`), whereas the blob for `todo.txt` from commit `C` (`one`) and the `topic` branch pointer at `B` remain untouched.
+- **Clean index and working tree**: `git status --short` outputs nothing, confirming the index and working tree match commit `R`.
+

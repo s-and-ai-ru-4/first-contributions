@@ -1,0 +1,57 @@
+{
+  "task_id": "R03-T049",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "setup": {
+    "branch_main": "main",
+    "branch_topic_base": "be0debfd0fb1ff542826019fbb9a0002a11051ea",
+    "commit_a_oid": "39a1fe13b0467cf245231691e914d5160e2363d1",
+    "commit_b_oid": "be0debfd0fb1ff542826019fbb9a0002a11051ea",
+    "commit_c_oid": "306b524cf8e9ad19ffc83fae116b8374be693db9",
+    "author": "Course Student <student@example.invalid>"
+  },
+  "checks": [
+    {
+      "name": "ref_state_after_revert",
+      "input": "git revert --no-edit be0debf",
+      "expected": "new commit R (parent C, subject starts with 'Revert '), count==4, topic==B, origin/main==C",
+      "actual_revert_oid": "9927790bb63b52b5b97bd04115af3c2bb7d67516",
+      "actual_subject": "Revert \"B: append beta\"",
+      "actual_topic_oid": "be0debfd0fb1ff542826019fbb9a0002a11051ea",
+      "actual_origin_main_before_push": "306b524cf8e9ad19ffc83fae116b8374be693db9",
+      "passed": true
+    },
+    {
+      "name": "object_level_changes_verified",
+      "input": "git rev-parse HEAD^{tree} HEAD:notes.txt HEAD:todo.txt",
+      "expected": "tree_r != tree_c; notes.txt blob == A's blob; todo.txt blob == C's blob",
+      "actual_tree_c": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "actual_tree_r": "77a5d3e4ecc58b05a8062d4a97a03ff689c24731",
+      "actual_notes_blob_a": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+      "actual_notes_blob_r": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+      "actual_todo_blob_c": "5626abf0f72e58d7a153368ba57db4c673c0e171",
+      "actual_todo_blob_r": "5626abf0f72e58d7a153368ba57db4c673c0e171",
+      "passed": true
+    },
+    {
+      "name": "index_and_worktree_state_verified",
+      "input": "git diff --cached --name-only && git status --short",
+      "expected": "clean index & worktree; notes.txt=='alpha\\n'; todo.txt=='one\\n'",
+      "actual_staged": [],
+      "actual_status": [],
+      "actual_notes": "alpha\n",
+      "actual_todo": "one\n",
+      "passed": true
+    },
+    {
+      "name": "push_to_file_remote_succeeds",
+      "input": "git push origin main (file:///private/var/folders/rd/01sy1qv16d13qyq_fz4zk8vh0000gn/T/r03-t049-qodm4fx5/origin.git)",
+      "expected": "fast-forward push exits 0; bare origin refs/heads/main == R",
+      "actual_remote_main_oid": "9927790bb63b52b5b97bd04115af3c2bb7d67516",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}
