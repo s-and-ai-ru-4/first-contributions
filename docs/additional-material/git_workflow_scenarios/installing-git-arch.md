@@ -81,3 +81,24 @@ $ git config --global credential.helper store
 ```
 
 When using this method, your credentials will be saved in plain text in `~/.git-credentials`. Be cautious with this approach, especially on shared or public machines.
+
+---
+
+# Automated Guide Verification
+
+To verify that the installation and configuration commands described in this guide function correctly, an automated integration test is provided in `tests/guides/test_installing_git_arch.py`.
+
+### Running the Guide Test
+
+Execute the test suite with Python 3:
+
+```shell
+$ python3 tests/guides/test_installing_git_arch.py
+```
+
+### What the Test Verifies
+
+1. **Binary Availability:** Asserts that `git --version` exits with code `0` and outputs a valid version banner.
+2. **Global Identity Persistence:** Confirms `git config --global user.name` and `git config --global user.email` write cleanly to `~/.gitconfig`.
+3. **Commit Identity Embedding:** Creates a commit and asserts that `git log` embeds the configured name and email.
+4. **Failure Propagation:** Ensures that omitting the configuration commands triggers an assertion failure.

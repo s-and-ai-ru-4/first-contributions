@@ -1,0 +1,48 @@
+{
+  "task_id": "R03-T038",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "inputs": {
+    "commit_a": "fdd9a1086981dbb11ba4c540d1ebd4767dff199a",
+    "commit_b": "d174987babeded533139aba30078ea17d3217aab",
+    "commit_c": "bd281453d0516cb0230a143d7b8a5c721f35091e",
+    "configured_author": "Course Student <student@example.invalid>"
+  },
+  "assertions": [
+    {
+      "name": "git_version_check",
+      "description": "git --version returns code 0 and valid version banner",
+      "output": "git version 2.54.0 (Apple Git-157)",
+      "passed": true
+    },
+    {
+      "name": "global_config_set",
+      "description": "user.name and user.email persisted in global configuration (~/.gitconfig)",
+      "expected": {
+        "user.name": "Course Student",
+        "user.email": "student@example.invalid"
+      },
+      "actual": {
+        "user.name": "Course Student",
+        "user.email": "student@example.invalid"
+      },
+      "passed": true
+    },
+    {
+      "name": "commit_identity_embedded",
+      "description": "Commit objects accurately record configured author name and email",
+      "expected_author": "Course Student <student@example.invalid>",
+      "actual_author": "Course Student <student@example.invalid>",
+      "passed": true
+    },
+    {
+      "name": "omission_detection",
+      "description": "Deliberately omitting user.name configuration returns non-zero when queried",
+      "omitted_returncode": 1,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
