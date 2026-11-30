@@ -135,3 +135,39 @@ Dropped refs/stash@{0} (f0dfc4d5dc332d1cee34a634182e168c4efc3359)
 ```
 
 This is a nice shortcut to recover stashed work easily and work on it in a new branch.
+
+## Comparison: `git stash` vs Temporary WIP Commit
+
+When you need to pause unfinished work to switch branches, two main approaches exist: using `git stash` or creating a temporary WIP commit (`git commit -m "WIP"`).
+
+| Feature | `git stash` | Temporary WIP Commit (`git commit -m "WIP"`) |
+| :--- | :--- | :--- |
+| **Preconditions** | Modified tracked files in working directory | Modified files staged (`git add`) |
+| **Active Branch Ref** | **Unchanged** (`HEAD` remains at parent commit) | **Advances** (branch ref points to new commit) |
+| **Stash Ref** | New entry created at `refs/stash` | `refs/stash` is unaffected |
+| **Branch Log History** | Clean; leaves no commit in branch history | Records a temporary commit in `git log` |
+| **Restoration Method** | `git stash pop` or `git stash apply` | `git reset HEAD~1` (mixed reset to unstage) |
+
+### Reproducible Example
+
+#### Workflow 1: Shelving changes with `git stash`
+```sh
+echo "work in progress" >> notes.txt
+git stash push -m "wip changes"
+
+# State: working tree is clean; branch ref is untouched
+git status          # clean working tree
+git rev-parse HEAD  # identical to original commit
+```
+
+#### Workflow 2: Saving changes with a temporary commit
+```sh
+echo "work in progress" >> notes.txt
+git add notes.txt
+git commit -m "WIP: save progress before branch switch"
+
+# State: working tree is clean; branch ref has advanced
+git rev-parse HEAD  # points to the new temporary commit
+# Resume work later with:
+git reset HEAD~1
+```
