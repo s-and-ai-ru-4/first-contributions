@@ -1,0 +1,21 @@
+=== Test Results for Task R03-T023 ===
+Student: Mantramurthy Kowshik (2601010428)
+Git Version: git version 2.54.0 (Apple Git-157)
+Python Version: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
+Pre-revert Commit C: b1393c779a2ae204b63266c70f1aa0e64fd447f2 (tree: 70d571a7a75867c09d38254b1252d5e2402adaa6)
+Revert Commit:       57c887fcd557ca64e3eddd642f44b37c18a112ea (tree: f85b72cccab2aab0cfca333f78ab1ff302be5f7b)
+Recovered Commit:    86689422357def0edd16cbb82a2193c9a9b11592 (tree: 70d571a7a75867c09d38254b1252d5e2402adaa6)
+
+Assertions:
+  [PASS] #1: Recovered tree hash matches pre-mistake Commit C tree hash
+         Details: Expected tree: 70d571a7a75867c09d38254b1252d5e2402adaa6, Recovered tree: 70d571a7a75867c09d38254b1252d5e2402adaa6
+  [PASS] #2: Restored file contents match expected strings exactly
+         Details: notes.txt: 'alpha\nbeta\n', todo.txt: 'one\n'
+  [PASS] #3: Topic branch pointer remained untouched at Commit B
+         Details: Expected: 5166b0963f78ba45caa7f223633f02475e7973ca, Actual: 5166b0963f78ba45caa7f223633f02475e7973ca
+  [PASS] #4: Working tree and index are clean with zero unstaged changes
+         Details: Status output length: 0
+  [PASS] #5: Local unpushed revert can alternatively be reset directly to commit C
+         Details: Reset commit: b1393c779a2ae204b63266c70f1aa0e64fd447f2, Target: b1393c779a2ae204b63266c70f1aa0e64fd447f2
+
+OVERALL: PASSED
