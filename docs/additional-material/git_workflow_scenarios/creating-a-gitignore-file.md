@@ -71,3 +71,29 @@ To undo `git rm --cached filename`, use:
 ```sh
 git add filename
 ```
+
+## Branch and Remote Ref Behavior
+
+When untracking files with `git rm --cached` or modifying `.gitignore`, the changes affect only the **active local branch** (`refs/heads/<current>`):
+
+- **Active branch (`topic`)**: Untracking a file and committing creates a new commit object and advances `refs/heads/topic`. The file ceases to be tracked in subsequent commits on `topic`.
+- **Default/Unrelated branches (`main`)**: The default branch ref `refs/heads/main` and its tree remain completely unchanged. Files untracked on `topic` continue to be tracked on `main` until the branches are merged.
+- **Remote refs**: Remote branches (e.g., `refs/remotes/origin/main` or `origin/topic`) are not affected until you explicitly push changes with `git push origin <branch>`.
+
+### Example: Branch Ref Isolation
+
+```sh
+# Switch to the topic branch
+git checkout topic
+
+# Untrack a file and update .gitignore
+git rm --cached notes.txt
+echo "notes.txt" >> .gitignore
+git add .gitignore
+git commit -m "Untrack notes.txt on topic branch"
+
+# Verify main branch ref remains untouched
+git rev-parse refs/heads/main
+git checkout main
+# notes.txt remains tracked in main's index and working tree
+```

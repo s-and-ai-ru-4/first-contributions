@@ -1,0 +1,44 @@
+{
+  "task_id": "R03-T034",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "inputs": {
+    "commit_a": "aefce7a8cfd29d8c208dbff0033cfa12c2f33e43",
+    "commit_b": "4fffdcd61a1b053d4e78953dabeaa3f02a1c19ef",
+    "commit_c": "a9a5241558f2a335967d00f49bcac075c95bb324",
+    "topic_initial": "4fffdcd61a1b053d4e78953dabeaa3f02a1c19ef",
+    "main_initial": "a9a5241558f2a335967d00f49bcac075c95bb324"
+  },
+  "assertions": [
+    {
+      "name": "topic_ref_changed",
+      "description": "refs/heads/topic advanced to a new commit",
+      "expected": "!= 4fffdcd61a1b053d4e78953dabeaa3f02a1c19ef",
+      "actual": "43403d8e426c42183d19d10a422a82278765ef84",
+      "passed": true
+    },
+    {
+      "name": "main_ref_fixed",
+      "description": "refs/heads/main remained fixed at Commit C",
+      "expected": "a9a5241558f2a335967d00f49bcac075c95bb324",
+      "actual": "a9a5241558f2a335967d00f49bcac075c95bb324",
+      "passed": true
+    },
+    {
+      "name": "tree_isolation",
+      "description": "notes.txt is removed from topic tree but remains tracked on main tree",
+      "expected": {
+        "in_topic": false,
+        "in_main": true
+      },
+      "actual": {
+        "in_topic": false,
+        "in_main": true
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}
