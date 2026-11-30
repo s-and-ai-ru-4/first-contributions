@@ -1,0 +1,41 @@
+{
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "inputs": {
+    "commit_ids": {
+      "A": "d904e28c70eda1b3c6d095f74edb5f5643202dd0",
+      "B": "8c53efe1f67177d5e41339a0507492e7fe4f00a3",
+      "C": "9af591003ddf8ba18e5019b4e763edc2168643aa",
+      "D": "b2f80b3686920f639b5b3a4993dc4ff287c4692f",
+      "E": "7cc016253a2e6c2bb8783e1994401b517ac28d61"
+    },
+    "local_config": {
+      "user.name": "Course Student",
+      "user.email": "student@example.invalid",
+      "merge.conflictStyle": "merge",
+      "commit.gpgsign": "false"
+    },
+    "commands": [
+      "git status",
+      "git add notes.txt",
+      "git commit -m \"Resolved merge conflicts\""
+    ]
+  },
+  "expected": {
+    "conflict_status": "UU notes.txt",
+    "merge_commit_parents": [
+      "7cc016253a2e6c2bb8783e1994401b517ac28d61",
+      "b2f80b3686920f639b5b3a4993dc4ff287c4692f"
+    ],
+    "final_notes_txt": "alpha\nbeta-main\nbeta-topic\n"
+  },
+  "actual": {
+    "conflict_status": "UU notes.txt",
+    "merge_commit_parents": [
+      "7cc016253a2e6c2bb8783e1994401b517ac28d61",
+      "b2f80b3686920f639b5b3a4993dc4ff287c4692f"
+    ],
+    "merge_commit": "3fe026fbe11c01049db4d7b8a05b60747253089a",
+    "final_notes_txt": "alpha\nbeta-main\nbeta-topic\n"
+  },
+  "global_config_untouched": true
+}
