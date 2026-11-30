@@ -1,0 +1,59 @@
+{
+  "task_id": "R03-T047",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "setup": {
+    "branch_main": "main",
+    "branch_topic_base": "ce477cfe0eac8bd111dd809f4fc412e78019101f",
+    "commit_a_oid": "e23c475bf073f44ae114f885857020a44a25758f",
+    "commit_b_oid": "ce477cfe0eac8bd111dd809f4fc412e78019101f",
+    "commit_c_oid": "aa1a05ad5a924f6c41df4cc219b8fe99e4756701",
+    "author": "Course Student <student@example.invalid>"
+  },
+  "checks": [
+    {
+      "name": "prereq_local_config_only",
+      "input": "git config --local user.name/email with GIT_CONFIG_GLOBAL=/dev/null",
+      "expected": "local author set to Course Student <student@example.invalid>; global untouched",
+      "actual_local_name": "Course Student",
+      "actual_local_email": "student@example.invalid",
+      "actual_global_list": "",
+      "passed": true
+    },
+    {
+      "name": "prereq_repo_state_and_branch",
+      "input": "git rev-parse --is-inside-work-tree && git branch --show-current && git rev-list --count main",
+      "expected": "inside work tree == true, branch == main, commit count == 3",
+      "actual_inside_work_tree": "true",
+      "actual_branch": "main",
+      "actual_commit_count": 3,
+      "passed": true
+    },
+    {
+      "name": "prereq_staged_changes_and_git_reset",
+      "input": "stage notes.txt edit then git reset ce477cf",
+      "expected": "HEAD moves to B; staging area cleared; working-tree edits preserved",
+      "actual_staged_before": [
+        "notes.txt"
+      ],
+      "actual_staged_after": [],
+      "actual_head_after_reset": "ce477cfe0eac8bd111dd809f4fc412e78019101f",
+      "actual_status_short": [
+        " M notes.txt",
+        "?? todo.txt"
+      ],
+      "passed": true
+    },
+    {
+      "name": "clean_state_plus_local_config_enables_revert",
+      "input": "clean worktree + git revert --no-edit ce477cf",
+      "expected": "revert commit authored by Course Student <student@example.invalid>; notes.txt=='alpha\\n'",
+      "actual_revert_author": "Course Student <student@example.invalid>",
+      "actual_notes_after_revert": "alpha\n",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}
