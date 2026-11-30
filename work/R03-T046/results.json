@@ -1,0 +1,39 @@
+{
+  "task_id": "R03-T046",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7"
+  },
+  "setup": {
+    "branch_main": "main",
+    "branch_topic_base": "3b8863225f02aa1518074561c237d86d3d4ec5ee",
+    "commit_a_oid": "c8a9011b13010ae717c6a66c45f16f9905aa7de6",
+    "commit_b_oid": "3b8863225f02aa1518074561c237d86d3d4ec5ee",
+    "commit_c_oid": "153a2277707defe7564c18c3930afb5db38d6be4",
+    "author": "Course Student <student@example.invalid>"
+  },
+  "checks": [
+    {
+      "name": "violated_precondition_dirty_worktree_fails",
+      "input": "dirty notes.txt + git revert --no-edit 3b88632",
+      "expected": "non-zero exit (dirty working tree / local changes conflict); HEAD stays at C",
+      "actual_returncode": 128,
+      "actual_stderr": "error: Your local changes to the following files would be overwritten by merge:\n\tnotes.txt\nPlease commit your changes or stash them before you merge.\nAborting\nfatal: revert failed",
+      "actual_head_oid": "153a2277707defe7564c18c3930afb5db38d6be4",
+      "passed": true
+    },
+    {
+      "name": "repaired_after_stash_succeeds",
+      "input": "git stash push -m wip && git revert --no-edit 3b88632",
+      "expected": "exit 0; HEAD advances past C; notes.txt=='alpha\\n'; todo.txt=='one\\n'",
+      "actual_returncode": 0,
+      "actual_revert_oid": "145eb43aa050839f90670b8e134960dab9b8654e",
+      "actual_subject": "Revert \"B: append beta\"",
+      "actual_notes": "alpha\n",
+      "actual_todo": "one\n",
+      "actual_topic_oid": "3b8863225f02aa1518074561c237d86d3d4ec5ee",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}
