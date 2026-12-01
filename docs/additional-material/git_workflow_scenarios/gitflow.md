@@ -117,3 +117,20 @@ Here we discussed the Git Flow Workflow. Git Flow is one of the many styles of G
 1. When the release branch is done it is merged into develop and master.
 1. If an issue in the master is detected a hotfix branch is created from master.
 1. Once the hotfix is complete it is merged to both develop and master.
+
+
+## Verification
+
+An isolated integration test in [tests/guides/test_gitflow.py](../../../tests/guides/test_gitflow.py) verifies the develop-branch creation and remote tracking sequence (`git branch develop`, `git push -u origin develop`, and `git flow init` when the `git-flow` extension is installed) in temporary local repositories without altering your repository or global Git configuration.
+
+Run the guide test from the repository root:
+
+```bash
+python3 -m unittest tests/guides/test_gitflow.py
+```
+
+Or run it directly:
+
+```bash
+python3 tests/guides/test_gitflow.py
+```

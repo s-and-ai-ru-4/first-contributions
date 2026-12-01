@@ -1,0 +1,47 @@
+{
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "inputs": {
+    "commands": [
+      "git branch develop",
+      "git push -u origin develop",
+      "git flow init"
+    ]
+  },
+  "expected": {
+    "develop_at": "C",
+    "remote_develop_at": "C",
+    "topic_at": "B",
+    "upstream": {
+      "remote": "origin",
+      "merge": "refs/heads/develop"
+    }
+  },
+  "actual": {
+    "commit_ids": {
+      "A": "23b66f9163fc42bc55b85ea728366fd5bad88717",
+      "B": "52433f5aa344ab780befe31458c1e061eb3c7711",
+      "C": "c7210ba39a93d46868f7101190c84274825ca08c"
+    },
+    "remote_url": "file:///var/folders/ly/0jnm00r119g49l247dlg4zjm0000gn/T/tmpb7y3r3eq/remote.git",
+    "remote_refs": [
+      "refs/heads/develop",
+      "refs/heads/main"
+    ],
+    "upstream": {
+      "remote": "origin",
+      "merge": "refs/heads/develop"
+    },
+    "git_flow_init": "skipped (git-flow extension not installed)"
+  },
+  "tmpdir_removed": true,
+  "unittest": {
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0
+  },
+  "mutation": {
+    "omitted": "git branch develop",
+    "exit_code": 1,
+    "error": "src refspec develop does not match any"
+  }
+}
